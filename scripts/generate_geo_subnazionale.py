@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Genera le lookup geografiche sub-nazionali del contratto benchmark.
 
 Produce:

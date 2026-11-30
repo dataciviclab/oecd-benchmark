@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Genera la lookup geografica del contratto benchmark OECD.
 
 Legge i clean pubblicati dei dataset comparator e scrive
