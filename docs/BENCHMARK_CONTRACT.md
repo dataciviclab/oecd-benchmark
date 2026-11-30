@@ -154,10 +154,13 @@ WHERE indicatore = 'cuneo_fiscale'
 
 ## Verifica
 
+Le lookup geografiche **non stanno in git**: sono derivate dai clean e
+rigenerate da `make generate-geo-lookup` (che `make run-compose` esegue prima
+del compose). In git resta solo `peer_set.csv`, che è policy scritta a mano.
+
 ```bash
 make check                      # preflight di dataset e compose
 toolkit run --config compose/oecd-confronto/dataset.yml --years 2026
-python scripts/generate_geo_lookup.py --check
-python scripts/generate_geo_subnazionale.py --check
+make generate-geo-lookup        # rigenera geo_lookup/geo_regioni/geo_citta
 make test                       # include il gate del contratto
 ```

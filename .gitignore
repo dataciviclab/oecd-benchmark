@@ -30,6 +30,10 @@ out/smoke/
 # Generated support files (ricostruibili da scripts/)
 datasets/support/fua_lookup.csv
 
+# Lookup geografiche del compose benchmark: rigenerate da `make generate-geo-lookup`
+# (leggono i clean). In git resta solo peer_set.csv, che e' policy scritta a mano.
+compose/oecd-confronto/support/geo_*.csv
+
 # Keep support directory structure
 !datasets/support/
 

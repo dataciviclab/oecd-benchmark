@@ -67,9 +67,10 @@ run-batch: generate-fua-lookup
 		echo "Nessun dataset da processare"; \
 	fi
 
-# Compose: legge i clean dei dataset fratelli, quindi va dopo `run`.
+# Compose: legge i clean dei dataset fratelli e le lookup geografiche, quindi
+# va dopo `run` e rigenera le lookup a ogni esecuzione (niente file in git).
 .PHONY: run-compose
-run-compose:
+run-compose: generate-geo-lookup
 	@for f in $(COMPOSES); do \
 		echo "→ $$f"; \
 		$(TOOLKIT) run --config "$$f" --years $(YEARS_COMMA) || exit 1; \

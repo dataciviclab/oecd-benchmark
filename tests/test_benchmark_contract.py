@@ -88,6 +88,14 @@ def _load_csv(path: pathlib.Path) -> list[dict[str, str]]:
         return list(csv.DictReader(f))
 
 
+def _require_support(name: str) -> pathlib.Path:
+    """Le lookup geo sono generate (gitignorate): salta se non ci sono."""
+    path = SUPPORT_DIR / name
+    if not path.exists():
+        pytest.skip(f"{name} non generato: esegui `make generate-geo-lookup`")
+    return path
+
+
 def _mart_path(table: str) -> pathlib.Path | None:
     candidates = sorted(MART_ROOT.glob(f"*/{table}.parquet"))
     return candidates[-1] if candidates else None
@@ -99,13 +107,13 @@ def _mart_path(table: str) -> pathlib.Path | None:
 @pytest.mark.contract
 class TestGeoLookup:
     def test_paesi_esiste_e_unico(self):
-        rows = _load_csv(SUPPORT_DIR / "geo_lookup.csv")
+        rows = _load_csv(_require_support("geo_lookup.csv"))
         assert rows, "geo_lookup.csv vuota"
         codes = [r["ref_area"] for r in rows]
         assert len(codes) == len(set(codes)), "ref_area duplicato in geo_lookup"
 
     def test_paesi_iso3_coerenti(self):
-        for row in _load_csv(SUPPORT_DIR / "geo_lookup.csv"):
+        for row in _load_csv(_require_support("geo_lookup.csv")):
             is_country = bool(ISO3.match(row["ref_area"]))
             expected = "country" if is_country else "aggregate"
             assert row["livello"] == expected, f"{row['ref_area']}: livello {row['livello']}"
@@ -114,22 +122,20 @@ class TestGeoLookup:
             )
 
     def test_paesi_aggregati_hanno_nota(self):
-        for row in _load_csv(SUPPORT_DIR / "geo_lookup.csv"):
+        for row in _load_csv(_require_support("geo_lookup.csv")):
             if row["aggregato"] == "true":
                 assert row["nota"], f"{row['ref_area']}: aggregato senza nota di provenienza"
 
     @pytest.mark.parametrize("lookup", ["geo_regioni.csv", "geo_citta.csv"])
     def test_subnazionali_coerenti(self, lookup):
-        rows = _load_csv(SUPPORT_DIR / lookup)
+        rows = _load_csv(_require_support(lookup))
         assert rows, f"{lookup} vuota"
         codes = [r["ref_area"] for r in rows]
         assert len(codes) == len(set(codes)), f"ref_area duplicato in {lookup}"
-        paesi = {r["ref_area"]: r for r in _load_csv(SUPPORT_DIR / "geo_lookup.csv")}
+        paesi = {r["ref_area"]: r for r in _load_csv(_require_support("geo_lookup.csv"))}
         for row in rows:
             if row["aggregato"] == "true":
-                assert not row["ref_area_paese"], (
-                    f"{row['ref_area']}: aggregato con ref_area_paese"
-                )
+                assert not row["ref_area_paese"], f"{row['ref_area']}: aggregato con ref_area_paese"
                 assert row["nota"], f"{row['ref_area']}: aggregato senza nota"
             else:
                 iso = row["ref_area_paese"]
@@ -145,7 +151,7 @@ class TestGeoLookup:
 @pytest.mark.contract
 class TestPeerSet:
     def test_membri_esistono_e_sono_paesi(self):
-        geo = {r["ref_area"]: r for r in _load_csv(SUPPORT_DIR / "geo_lookup.csv")}
+        geo = {r["ref_area"]: r for r in _load_csv(_require_support("geo_lookup.csv"))}
         rows = _load_csv(SUPPORT_DIR / "peer_set.csv")
         assert rows, "peer_set.csv vuota"
         for row in rows:
@@ -280,14 +286,16 @@ class TestMartArtifact:
     def test_lookup_copre_il_mart(self, table):
         """Ogni geografia del mart esiste nella lookup: nessun codice non mappato."""
         con = duckdb.connect()
-        lookup = str(SUPPORT_DIR / MARTS[table]["lookup"])
+        lookup = str(_require_support(MARTS[table]["lookup"]))
         missing = con.execute(
             f"""SELECT DISTINCT m.ref_area FROM read_parquet('{_mart(table)}') m
                 LEFT JOIN read_csv('{lookup}') g USING (ref_area)
                 WHERE g.ref_area IS NULL"""
         ).fetchall()
         con.close()
-        assert not missing, f"{table}: ref_area assenti dalla lookup: {[r[0] for r in missing][:10]}"
+        assert not missing, (
+            f"{table}: ref_area assenti dalla lookup: {[r[0] for r in missing][:10]}"
+        )
 
     @pytest.mark.parametrize("table", list(MARTS))
     def test_valori_e_anni_validi(self, table):
