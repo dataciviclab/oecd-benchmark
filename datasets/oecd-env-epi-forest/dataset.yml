@@ -9,7 +9,7 @@ dataset:
   years: [2026]
   time_coverage:
     start_year: 1950
-    end_year: 2015
+    end_year: 2024
 
 raw:
   output_policy: overwrite
@@ -21,7 +21,6 @@ raw:
         flow: "DSD_FOREST@DF_FOREST"
         version: "1.0"
         filters:
-          REF_AREA: "ITA"
           FREQ: "A"
       primary: true
 
@@ -36,10 +35,10 @@ clean:
     all_varchar: true  # codici SDMX: evita sniffing errato (es. SEX=F → BOOLEAN)
     quote: '"'
     escape: '"'  # CSV OECD: auto-detect sbaglia il dialect (righe perse)
-  required_columns: [anno, indicatore, indicatore_label, unita, valore]
+  required_columns: [anno, ref_area, paese, indicatore, indicatore_label, unita, valore, obs_status, unit_mult]
   validate:
-    primary_key: [anno, indicatore, unita]
-    not_null: [anno, indicatore]
+    primary_key: [anno, ref_area, indicatore, unita]
+    not_null: [anno, ref_area, indicatore]
     min_rows: 40
 
 mart:
@@ -50,8 +49,8 @@ mart:
   validate:
     table_rules:
       mart_forest_italia:
-        primary_key: [anno, indicatore, unita]
-        not_null: [anno, indicatore]
+        primary_key: [anno, ref_area, indicatore, unita]
+        not_null: [anno, ref_area, indicatore]
         min_rows: 20
 
 validation:

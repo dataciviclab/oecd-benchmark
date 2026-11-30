@@ -13,6 +13,8 @@ SELECT
     normalize_string(UNIT_MEASURE) AS unita,
     normalize_string(UNIT_MEASURE_label) AS unita_label,
     normalize_string(TERRITORIAL_LEVEL) AS livello,
+    normalize_string(UNIT_MULT) AS unit_mult,
+    normalize_string(OBS_STATUS) AS obs_status,
     cast_double(OBS_VALUE) AS valore
 FROM raw_input
 WHERE TIME_PERIOD IS NOT NULL

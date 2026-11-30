@@ -1,12 +1,16 @@
 -- mart_forest_italia.sql: Indicatori forestali Italia per anno
 --
--- La clean produce già la granularità giusta: 1 riga per (anno, indicatore, unita).
+-- Il clean copre tutti i paesi della fonte: il mart resta ancorato all'Italia.
+-- Granularità: 1 riga per (anno, ref_area, indicatore, unita).
 
 SELECT
     anno,
+    ref_area,
+    paese,
     indicatore,
     indicatore_label,
     unita,
     valore
 FROM clean_input
+WHERE ref_area = 'ITA'
 ORDER BY anno, indicatore

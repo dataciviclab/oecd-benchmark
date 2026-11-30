@@ -5,6 +5,12 @@ on:
     types: [closed]
     paths:
       - "datasets/**"
+      # Il compose e le lookup sono codice che produce i mart: senza questi
+      # path una PR che tocca solo compose/ non farebbe mai girare il run.
+      - "compose/**"
+      - "scripts/**"
+      - "Makefile"
+      - "pyproject.toml"
   schedule:
     - cron: "0 6 1 * *"
   workflow_dispatch:
@@ -19,9 +25,10 @@ jobs:
     uses: dataciviclab/.github/.github/workflows/pipeline-reusable.yml@main
     with:
       repo-slug: "oecd-benchmark"
-      run-command: "make pipeline"
-      run-batch-command: "make run-batch"
-      detect-paths: "datasets"
+      # run-all = dataset + compose. Il compose (oecd_confronto) legge i clean
+      # dei fratelli, quindi il batch selettivo non basta: un dataset cambiato
+      # richiede comunque il compose a valle.
+      run-command: "make run-all"
       sync-pattern: "per-dataset"
       extra-env: "BLOCKED_SOURCE_PROXY=${{ vars.BLOCKED_SOURCE_PROXY }}"
     permissions:

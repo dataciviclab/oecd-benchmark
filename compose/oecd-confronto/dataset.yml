@@ -1,0 +1,178 @@
+root: "../../out"
+schema_version: 1
+
+dataset:
+  name: "oecd_confronto"
+  source_id: "dataciviclab_composite"
+  tags: [oecd, benchmark, confronto, internazionale, compose]
+  category: benchmark
+  description: >
+    Superficie di confronto internazionale OECD su tre grain (paese, regione,
+    città) con schema unico: un indicatore per riga, tutte le geografie della
+    fonte, aggregati dichiarati dalla fonte come righe esplicite. Chiave:
+    (anno, ref_area, indicatore, dettaglio, misura, unita). Contratto in
+    docs/BENCHMARK_CONTRACT.md. Le fette canoniche (quale misura, quale unita)
+    sono quelle gia' deliberate in ciascun `mart_benchmark`, ma senza il filtro
+    peer cablato: il peer set e' un filtro di lettura (support/peer_set.csv).
+  # Gli anni devono restare allineati a `support[].years` (c'e' un test):
+  # al passaggio al 2027 vanno cambiati entrambi, altrimenti il compose legge
+  # partizioni che il run non ha prodotto.
+  years: [2026]
+  time_coverage:
+    start_year: 1950
+    end_year: 2026
+
+# Compose mart-only: nessun raw/clean proprio. I SQL leggono il clean locale dei
+# dataset fratelli via `support type: dataset`, piu' le lookup geografiche via
+# `support type: file`. Prerequisito: `make run` dei dataset base.
+#
+# Perche' il clean e non mart_benchmark: i mart_benchmark hanno filtri peer
+# cablati diversi per dataset (G7, 8 paesi, 20 paesi). Leggendo il clean la
+# selezione dei paesi vive in un posto solo (il peer set), non in nove.
+
+support:
+  # --- grain paese ---
+  - name: entrate_fiscali
+    type: dataset
+    config: ../../datasets/oecd-tax-revenue/dataset.yml
+    years: [2026]
+  - name: cuneo_fiscale
+    type: dataset
+    config: ../../datasets/oecd-taxing-wages/dataset.yml
+    years: [2026]
+  - name: disoccupazione
+    type: dataset
+    config: ../../datasets/oecd-unemployment/dataset.yml
+    years: [2026]
+  - name: spesa_sanitaria
+    type: dataset
+    config: ../../datasets/oecd-health-expenditure/dataset.yml
+    years: [2026]
+  - name: prezzi_azionari
+    type: dataset
+    config: ../../datasets/oecd-share-prices/dataset.yml
+    years: [2026]
+  - name: emissioni
+    type: dataset
+    config: ../../datasets/oecd-env-epi-air-emissions/dataset.yml
+    years: [2026]
+  - name: foreste
+    type: dataset
+    config: ../../datasets/oecd-env-epi-forest/dataset.yml
+    years: [2026]
+  - name: transizione
+    type: dataset
+    config: ../../datasets/oecd-env-epi-green-transition/dataset.yml
+    years: [2026]
+  # --- grain regione (TL2) ---
+  - name: regioni_gdp
+    type: dataset
+    config: ../../datasets/oecd-regional-gdp/dataset.yml
+    years: [2026]
+  - name: istruzione
+    type: dataset
+    config: ../../datasets/oecd-education-attainment/dataset.yml
+    years: [2026]
+  # --- grain città (FUA) ---
+  - name: fua_gdp
+    type: dataset
+    config: ../../datasets/oecd-fua-economy/dataset.yml
+    years: [2026]
+  - name: fua_ghg
+    type: dataset
+    config: ../../datasets/oecd-fua-environment-ghg/dataset.yml
+    years: [2026]
+  # --- lookup geografiche ---
+  - name: geo
+    type: file
+    path: support/geo_lookup.csv
+  - name: geo_regioni
+    type: file
+    path: support/geo_regioni.csv
+  - name: geo_citta
+    type: file
+    path: support/geo_citta.csv
+
+mart:
+  tables:
+    - name: "mart_confronto_paese"
+      sql: "sql/mart_confronto_paese.sql"
+    - name: "mart_confronto_regione"
+      sql: "sql/mart_confronto_regione.sql"
+    - name: "mart_confronto_citta"
+      sql: "sql/mart_confronto_citta.sql"
+  required_tables:
+    - "mart_confronto_paese"
+    - "mart_confronto_regione"
+    - "mart_confronto_citta"
+  validate:
+    table_rules:
+      mart_confronto_paese:
+        required_columns:
+          - anno
+          - ref_area
+          - livello
+          - ref_area_paese
+          - territorio
+          - indicatore
+          - indicatore_label
+          - dettaglio
+          - dettaglio_label
+          - misura
+          - misura_label
+          - unita
+          - unita_label
+          - unit_mult
+          - valore
+          - obs_status
+          - aggregato
+          - fonte_dataset
+        primary_key: [anno, ref_area, indicatore, dettaglio, misura, unita]
+        not_null: [anno, ref_area, livello, indicatore, unita, valore]
+        min_rows: 1000
+      mart_confronto_regione:
+        required_columns:
+          - anno
+          - ref_area
+          - livello
+          - ref_area_paese
+          - territorio
+          - indicatore
+          - indicatore_label
+          - dettaglio
+          - dettaglio_label
+          - misura
+          - misura_label
+          - unita
+          - unita_label
+          - unit_mult
+          - valore
+          - obs_status
+          - aggregato
+          - fonte_dataset
+        primary_key: [anno, ref_area, indicatore, dettaglio, misura, unita]
+        not_null: [anno, ref_area, livello, indicatore, unita, valore]
+        min_rows: 1000
+      mart_confronto_citta:
+        required_columns:
+          - anno
+          - ref_area
+          - livello
+          - ref_area_paese
+          - territorio
+          - indicatore
+          - indicatore_label
+          - dettaglio
+          - dettaglio_label
+          - misura
+          - misura_label
+          - unita
+          - unita_label
+          - unit_mult
+          - valore
+          - obs_status
+          - aggregato
+          - fonte_dataset
+        primary_key: [anno, ref_area, indicatore, dettaglio, misura, unita]
+        not_null: [anno, ref_area, livello, indicatore, unita, valore]
+        min_rows: 100

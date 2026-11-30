@@ -21,7 +21,6 @@ raw:
         flow: "DSD_AIR_EMISSIONS@DF_AIR_EMISSIONS"
         version: "1.0"
         filters:
-          REF_AREA: "ITA"
           FREQ: "A"
       primary: true
 
@@ -36,10 +35,10 @@ clean:
     all_varchar: true  # codici SDMX: evita sniffing errato (es. SEX=F → BOOLEAN)
     quote: '"'
     escape: '"'  # CSV OECD: auto-detect sbaglia il dialect (righe perse)
-  required_columns: [anno, inquinante, inquinante_label, misura, unita, valore]
+  required_columns: [anno, ref_area, paese, inquinante, inquinante_label, misura, unita, valore, obs_status, unit_mult]
   validate:
-    primary_key: [anno, inquinante, misura, unita]
-    not_null: [anno, inquinante]
+    primary_key: [anno, ref_area, inquinante, misura, unita]
+    not_null: [anno, ref_area, inquinante]
     min_rows: 100
 
 mart:
@@ -50,8 +49,8 @@ mart:
   validate:
     table_rules:
       mart_emissioni_italia:
-        primary_key: [anno, inquinante, misura, unita]
-        not_null: [anno, inquinante]
+        primary_key: [anno, ref_area, inquinante, misura, unita]
+        not_null: [anno, ref_area, inquinante]
         min_rows: 50
 
 validation:

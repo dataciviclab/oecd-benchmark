@@ -44,10 +44,9 @@ def parse_fua_csv(csv_text: str) -> list[dict]:
         if len(row) > ref_label_idx:
             code = row[ref_idx]
             name = row[ref_label_idx]
-            if code.startswith("IT"):
-                # Solo FUA (F), non City (C)
-                if code.endswith("F"):
-                    fua_data[code] = name
+            # Solo FUA (F), non City (C), e solo Italia
+            if code.startswith("IT") and code.endswith("F"):
+                fua_data[code] = name
 
     return fua_data
 
@@ -71,7 +70,7 @@ def main() -> int:
         fua_data = parse_fua_csv(csv_text)
         write_lookup(fua_data)
         return 0
-    except Exception as e:
+    except (requests.RequestException, csv.Error, OSError, KeyError, ValueError) as e:
         print(f"Error: {e}", file=sys.stderr)
         return 1
 
