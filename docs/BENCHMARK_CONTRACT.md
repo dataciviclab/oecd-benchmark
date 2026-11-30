@@ -42,7 +42,7 @@ valore di `livello`.
 | `unita` | VARCHAR | codice `UNIT_MEASURE` OECD, **non convertito** |
 | `unita_label` | VARCHAR | |
 | `valore` | DOUBLE | |
-| `obs_status` | VARCHAR | flag di qualità della fonte (`A` effettivo, `E` stima, `P` provvisorio, …): **non scartarlo**, distingue le code delle serie |
+| `obs_status` | VARCHAR | flag di qualità della fonte (`A` effettivo, `E` stima, `P` provvisorio, …). **NULL = osservazione non flaggata dalla fonte**, non "perso". Non scartarlo: distingue le code delle serie |
 | `aggregato` | BOOLEAN | `true` se la riga è un aggregato dichiarato dalla fonte |
 | `fonte_dataset` | VARCHAR | dataset OECD di origine |
 
@@ -107,9 +107,11 @@ Chiave: `(anno, ref_area, indicatore, dettaglio, misura, unita)`.
 
 ## Aggregati presenti
 
-Codici conservati come li dà la fonte, con `aggregato = true`:
-`OECD_REP`, `OECD`, `OECDE`, `OECD_KEY_PART`, `EU`, `EU22OECD`, `EA`, `G7`,
-`W`, più i totali nazionali e i codici NUTS `*ZZ`/`*ZZZ` nel grain regione.
+Sono classificati come aggregati nelle lookup: `OECD_REP`, `OECD`, `OECDE`,
+`OECD_KEY_PART`, `EU`, `EU22OECD`, `EA`, `G7`, `W`, più i totali nazionali e i
+codici NUTS `*ZZ`/`*ZZZ`. Nel **mart paese** questi codici sono righe con
+`aggregato = true`; nel **mart regione** il filtro TL2 esclude i totali, quindi
+non ci sono righe aggregate: la classificazione vive nella lookup, non nei dati.
 
 ## Peer set
 
@@ -148,8 +150,16 @@ WHERE indicatore = 'cuneo_fiscale'
   conoscere la convenzione dell'indicatore. È il primo candidato per la v2.1.
 - **Aggregati non unificati** tra flow diversi: due righe "OCSE" possono essere
   grandezze diverse (vedi regola 3).
+- **`territorio` non è univoco**: "London" esiste sia come `UK001F` sia come
+  `CAN10F`. Per identificare una geografia usare `ref_area`, non il nome.
+- **Serie aggregate con status misto**: disoccupazione e prezzi azionari sono
+  mensili, la media annua prende `any_value(obs_status)`. Su 9 coppie
+  anno/area i mesi hanno status diversi: lo status della riga annuale è
+  indicativo, non rappresentativo.
 - **Copertura disomogenea** per indicatore: 8 paesi per la sanità, 20-40 per il
-  fisco, 1.177 città per le emissioni urbane. Non è un panel bilanciato.
+  fisco, 1.188 città per le emissioni urbane. Non è un panel bilanciato.
+- **I mart per-dataset non espongono `obs_status`**: solo il compose lo porta.
+  Per filtrare stime/provvisori usare `oecd_confronto` (o il clean).
 - **Grain regione solo TL2 nel mart**, anche se la lookup copre NUTS 1/2/3.
 
 ## Verifica
@@ -159,8 +169,10 @@ rigenerate da `make generate-geo-lookup` (che `make run-compose` esegue prima
 del compose). In git resta solo `peer_set.csv`, che è policy scritta a mano.
 
 ```bash
-make check                      # preflight di dataset e compose
-toolkit run --config compose/oecd-confronto/dataset.yml --years 2026
-make generate-geo-lookup        # rigenera geo_lookup/geo_regioni/geo_citta
-make test                       # include il gate del contratto
+make check          # preflight di dataset e compose
+make run-all        # dataset + lookup generate + compose (ordine corretto)
+make test           # include il gate del contratto
 ```
+
+Da solo, `toolkit run --config compose/...` fallisce se le lookup non sono
+state generate: la ricetta che funziona è `make run-compose`.

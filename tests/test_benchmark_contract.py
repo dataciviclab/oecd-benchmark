@@ -199,6 +199,17 @@ class TestComposeConfig:
         assert used <= declared, f"SQL usa support non dichiarati: {sorted(used - declared)}"
         assert declared <= used, f"support dichiarati e mai usati: {sorted(declared - used)}"
 
+    def test_support_seguono_gli_anni_del_dataset(self):
+        """Quando il run passa al 2027, i support non devono restare al 2026."""
+        cfg = _load_yaml(COMPOSE_YML)
+        years = cfg["dataset"]["years"]
+        for entry in cfg["support"]:
+            if entry["type"] != "dataset":
+                continue
+            assert entry["years"] == years, (
+                f"support {entry['name']}: years {entry['years']} != dataset.years {years}"
+            )
+
     def test_nessun_path_hardcoded(self):
         for sql_file in COMPOSE_SQL_DIR.glob("*.sql"):
             sql = sql_file.read_text(encoding="utf-8")

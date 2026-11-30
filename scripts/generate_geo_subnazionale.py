@@ -45,7 +45,8 @@ ISO2_TO_ISO3 = {
     "FR": "FRA", "GB": "GBR", "GR": "GRC", "HR": "HRV", "HU": "HUN",
     "ID": "IDN", "IE": "IRL", "IL": "ISR", "IN": "IND", "IS": "ISL",
     "IT": "ITA", "JP": "JPN", "KR": "KOR", "LT": "LTU", "LU": "LUX",
-    "LV": "LVA", "ME": "MNE", "MK": "MKD", "MT": "MLT", "MX": "MEX",
+    "LI": "LIE", "LV": "LVA", "MA": "MAR", "ME": "MNE", "MK": "MKD",
+    "MO": "MAC", "MT": "MLT", "MX": "MEX",
     "NL": "NLD", "NO": "NOR", "NZ": "NZL", "PE": "PER", "PL": "POL",
     "PT": "PRT", "RO": "ROU", "RS": "SRB", "RU": "RUS", "SA": "SAU",
     "SE": "SWE", "SI": "SVN", "SK": "SVK", "TN": "TUN", "TR": "TUR",
@@ -91,8 +92,18 @@ def _country_codes() -> set[str]:
     return {r[0] for r in rows}
 
 
-def _classify(code: str, *, is_city: bool) -> tuple[bool, str | None, str]:
-    """Ritorna (aggregato, ref_area_paese, nota)."""
+# Prefissi che nella fonte sono aggregazioni sovra-nazionali, non paesi.
+# Tutto ciò che non è qui e non ha un paese noto è un errore: meglio fermarsi
+# che classificare a caso (la regola è promessa da BENCHMARK_CONTRACT.md).
+AGGREGATE_PREFIXES = {"EU", "EA", "OE"}
+
+
+def _classify(code: str, *, is_city: bool) -> tuple[bool | None, str | None, str]:
+    """Ritorna (aggregato, ref_area_paese, nota).
+
+    ``aggregato is None`` significa "prefisso sconosciuto": il chiamante deve
+    interrompere la generazione, non indovinare.
+    """
     iso3_set = set(ISO2_TO_ISO3.values())
 
     if is_city:
@@ -102,7 +113,7 @@ def _classify(code: str, *, is_city: bool) -> tuple[bool, str | None, str]:
             return False, code[:3], ""
         if code[-1:] in ("C", "F") and code[:2] in ISO2_TO_ISO3:
             return False, ISO2_TO_ISO3[code[:2]], ""
-        return True, None, "codice FUA non riconducibile a un paese"
+        return None, None, "codice FUA con prefisso non riconosciuto"
 
     # Regioni: NUTS 1/2/3 (3-5 caratteri). Sono aggregati i totali nazionali
     # (codice ISO3 di 3 lettere o ISO2 di 2), i codici "extra-regio"/totali NUTS
@@ -114,7 +125,9 @@ def _classify(code: str, *, is_city: bool) -> tuple[bool, str | None, str]:
     if code.endswith(("ZZ", "ZZZ")):
         return True, None, "codice NUTS extra-regio o totale"
     if code[:2] not in ISO2_TO_ISO3:
-        return True, None, "prefisso senza paese noto"
+        if code[:2] in AGGREGATE_PREFIXES:
+            return True, None, "aggregazione sovra-nazionale"
+        return None, None, "prefisso senza paese noto"
     return False, ISO2_TO_ISO3[code[:2]], ""
 
 
@@ -124,6 +137,9 @@ def _build(codes: dict[str, str], *, is_city: bool, valid_countries: set[str]) -
     fuori_copertura: set[str] = set()
     for code in sorted(codes):
         aggregato, ref_area_paese, nota = _classify(code, is_city=is_city)
+        if aggregato is None:
+            unknown.append(f"{code} (prefisso {code[:2]})")
+            continue
         if ref_area_paese and ref_area_paese not in valid_countries:
             # Paese reale ma senza dataset a livello paese (es. Tunisia): la
             # geografia resta valida, il join al grain paese non esiste.
@@ -140,7 +156,8 @@ def _build(codes: dict[str, str], *, is_city: bool, valid_countries: set[str]) -
         )
     if unknown:
         raise SystemExit(
-            "codici mappati su paesi inesistenti: " + ", ".join(unknown[:20])
+            "prefissi senza paese noto (aggiungi il paese a ISO2_TO_ISO3 o il "
+            "prefisso ad AGGREGATE_PREFIXES): " + ", ".join(unknown[:20])
         )
     if fuori_copertura:
         print(

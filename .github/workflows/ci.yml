@@ -24,8 +24,10 @@ jobs:
           python-version: "3.12"
           extra-packages: -e ".[dev,pipeline]"
 
-      # I test che richiedono il mart costruito si auto-saltano: qui girano
-      # i gate di config (contratto benchmark, lookup, peer set).
+      # Qui girano i gate che non richiedono artifact: schema del contratto,
+      # peer set, regole di classificazione geografica. I gate sulle lookup
+      # (gitignorate, generate dai clean) e sui mart si saltano: girano in
+      # locale e nella pipeline, dove i dati esistono.
       - uses: dataciviclab/.github/actions/python-ci@main
         with:
           lint_paths: "tests/ scripts/"

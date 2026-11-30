@@ -103,7 +103,7 @@ Berlino 23,7 · **Roma 20,0** · Madrid 18,8.
 - **Aggregati non unificati** tra flow diversi: due righe "OCSE" possono essere
   grandezze diverse.
 - **Copertura per indicatore**: le entrate fiscali coprono 20 paesi, la sanità 8
-  (G7 + Spagna), le città 1.177 FUA. Non è un panel completo.
+  (G7 + Spagna), le città 1.188 FUA. Non è un panel completo.
 - **Revisioni**: OECD rivede le serie. Ogni numero vale per lo snapshot 2026.
 
 ## Riprodurre

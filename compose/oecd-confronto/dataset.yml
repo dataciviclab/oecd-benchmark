@@ -14,9 +14,12 @@ dataset:
     docs/BENCHMARK_CONTRACT.md. Le fette canoniche (quale misura, quale unita)
     sono quelle gia' deliberate in ciascun `mart_benchmark`, ma senza il filtro
     peer cablato: il peer set e' un filtro di lettura (support/peer_set.csv).
+  # Gli anni devono restare allineati a `support[].years` (c'e' un test):
+  # al passaggio al 2027 vanno cambiati entrambi, altrimenti il compose legge
+  # partizioni che il run non ha prodotto.
   years: [2026]
   time_coverage:
-    start_year: 1953
+    start_year: 1950
     end_year: 2026
 
 # Compose mart-only: nessun raw/clean proprio. I SQL leggono il clean locale dei

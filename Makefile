@@ -58,7 +58,8 @@ run: generate-fua-lookup
 	@find datasets -name dataset.yml | sort > batch.txt
 	$(TOOLKIT) run --batch batch.txt
 
-# Batch selettivo (PR post-merge: solo dataset cambiati)
+# Batch selettivo per run locali. La pipeline usa `run-all`: il compose legge
+# i clean di tutti i fratelli, quindi un batch parziale non lo alimenta.
 .PHONY: run-batch
 run-batch: generate-fua-lookup
 	@if [ -s batch.txt ]; then \
