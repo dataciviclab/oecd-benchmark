@@ -36,7 +36,7 @@ clean:
     all_varchar: true  # codici SDMX: evita sniffing errato (es. SEX=F → BOOLEAN)
     quote: '"'
     escape: '"'  # il CSV OECD usa virgolette; l'auto-detect sbaglia il dialect
-  required_columns: [anno, ref_area, paese, misura, unita, financing_scheme, function_code, mode_provision, price_base, valore, obs_status]
+  required_columns: [anno, ref_area, paese, misura, unita, financing_scheme, function_code, mode_provision, price_base, valore, obs_status, unit_mult]
   validate:
     primary_key: [anno, ref_area, misura, unita, financing_scheme, financing_scheme_rev, function_code, mode_provision, provider, factor_provision, asset_type, price_base]
     not_null: [anno, misura]

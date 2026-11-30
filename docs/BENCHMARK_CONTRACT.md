@@ -41,6 +41,7 @@ valore di `livello`.
 | `misura_label` | VARCHAR | |
 | `unita` | VARCHAR | codice `UNIT_MEASURE` OECD, **non convertito** |
 | `unita_label` | VARCHAR | |
+| `unit_mult` | VARCHAR | scala della fonte (`0` unità, `3` migliaia, `6` milioni): il valore va moltiplicato per `10^unit_mult` |
 | `valore` | DOUBLE | |
 | `obs_status` | VARCHAR | flag di qualità della fonte (`A` effettivo, `E` stima, `P` provvisorio, …). **NULL = osservazione non flaggata dalla fonte**, non "perso". Non scartarlo: distingue le code delle serie |
 | `aggregato` | BOOLEAN | `true` se la riga è un aggregato dichiarato dalla fonte |
@@ -144,10 +145,6 @@ WHERE indicatore = 'cuneo_fiscale'
 
 ## Limiti noti
 
-- **`UNIT_MULT` non è nel mart.** `unita` porta il codice della fonte
-  (`T_CO2E`, `USD_PPP`), ma la scala (milioni, unità) sta in `UNIT_MULT` nel raw
-  e oggi non viene trasportata. Finché non entra nel contratto, chi legge deve
-  conoscere la convenzione dell'indicatore. È il primo candidato per la v2.1.
 - **Aggregati non unificati** tra flow diversi: due righe "OCSE" possono essere
   grandezze diverse (vedi regola 3).
 - **`territorio` non è univoco**: "London" esiste sia come `UK001F` sia come

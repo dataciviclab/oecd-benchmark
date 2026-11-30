@@ -35,7 +35,7 @@ clean:
     all_varchar: true  # codici SDMX: evita sniffing errato (es. SEX=F → BOOLEAN)
     quote: '"'
     escape: '"'  # CSV OECD: auto-detect sbaglia il dialect (righe perse)
-  required_columns: [anno, ref_area, paese, inquinante, inquinante_label, misura, unita, valore, obs_status]
+  required_columns: [anno, ref_area, paese, inquinante, inquinante_label, misura, unita, valore, obs_status, unit_mult]
   validate:
     primary_key: [anno, ref_area, inquinante, misura, unita]
     not_null: [anno, ref_area, inquinante]

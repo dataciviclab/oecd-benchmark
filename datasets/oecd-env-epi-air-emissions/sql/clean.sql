@@ -11,6 +11,7 @@ SELECT
     normalize_string(POLLUTANT_label) AS inquinante_label,
     normalize_string(MEASURE) AS misura,
     normalize_string(UNIT_MEASURE) AS unita,
+    normalize_string(UNIT_MULT) AS unit_mult,
     normalize_string(OBS_STATUS) AS obs_status,
     cast_double(OBS_VALUE) AS valore
 FROM raw_input

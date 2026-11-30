@@ -39,6 +39,7 @@ gdp AS (
         misura_label,
         unita,
         CAST(NULL AS VARCHAR) AS unita_label,
+        unit_mult,
         valore,
         obs_status,
         'oecd_regional_gdp' AS fonte_dataset
@@ -61,6 +62,7 @@ istruzione AS (
         misura_label,
         unita,
         CAST(NULL AS VARCHAR) AS unita_label,
+        unit_mult,
         valore,
         obs_status,
         'oecd_education_attainment' AS fonte_dataset
@@ -91,6 +93,7 @@ SELECT
     u.misura_label,
     u.unita,
     u.unita_label,
+    u.unit_mult,
     u.valore,
     u.obs_status,
     COALESCE(g.aggregato, TRUE) AS aggregato,

@@ -47,6 +47,7 @@ entrate AS (
         misura_label,
         unita,
         unita_label,
+        unit_mult,
         valore,
         obs_status,
         'oecd_tax_revenue' AS fonte_dataset
@@ -71,6 +72,7 @@ cuneo AS (
         misura_label,
         unita,
         unita_label,
+        unit_mult,
         valore,
         obs_status,
         'oecd_taxing_wages' AS fonte_dataset
@@ -93,6 +95,7 @@ disoccupazione AS (
         any_value(misura_label) AS misura_label,
         unita,
         any_value(unita_label) AS unita_label,
+        any_value(unit_mult) AS unit_mult,
         AVG(valore) AS valore,
         any_value(obs_status) AS obs_status,
         'oecd_unemployment' AS fonte_dataset
@@ -118,6 +121,7 @@ sanita AS (
         misura_label,
         unita,
         unita_label,
+        unit_mult,
         valore,
         obs_status,
         'oecd_health_expenditure' AS fonte_dataset
@@ -144,6 +148,7 @@ prezzi AS (
         CAST(NULL AS VARCHAR) AS misura_label,
         unita,
         CAST(NULL AS VARCHAR) AS unita_label,
+        any_value(unit_mult) AS unit_mult,
         AVG(valore) AS valore,
         any_value(obs_status) AS obs_status,
         'oecd_share_prices' AS fonte_dataset
@@ -167,6 +172,7 @@ emissioni AS (
         CAST(NULL AS VARCHAR) AS misura_label,
         unita,
         CAST(NULL AS VARCHAR) AS unita_label,
+        unit_mult,
         valore,
         obs_status,
         'oecd_air_emissions' AS fonte_dataset
@@ -188,6 +194,7 @@ foreste AS (
         CAST(NULL AS VARCHAR) AS misura_label,
         unita,
         CAST(NULL AS VARCHAR) AS unita_label,
+        unit_mult,
         valore,
         obs_status,
         'oecd_forest' AS fonte_dataset
@@ -208,6 +215,7 @@ transizione AS (
         CAST(NULL AS VARCHAR) AS misura_label,
         unita,
         CAST(NULL AS VARCHAR) AS unita_label,
+        unit_mult,
         valore,
         obs_status,
         'oecd_green_transition' AS fonte_dataset
@@ -239,6 +247,7 @@ SELECT
     u.misura_label,
     u.unita,
     u.unita_label,
+    u.unit_mult,
     u.valore,
     u.obs_status,
     COALESCE(g.aggregato, FALSE) AS aggregato,

@@ -39,6 +39,7 @@ gdp AS (
         misura_label,
         unita,
         unita_label,
+        unit_mult,
         valore,
         obs_status,
         'oecd_fua_economy' AS fonte_dataset
@@ -60,6 +61,7 @@ ghg AS (
         CAST(NULL AS VARCHAR) AS misura_label,
         unita,
         unita_label,
+        unit_mult,
         valore,
         obs_status,
         'oecd_fua_ghg' AS fonte_dataset
@@ -88,6 +90,7 @@ SELECT
     u.misura_label,
     u.unita,
     u.unita_label,
+    u.unit_mult,
     u.valore,
     u.obs_status,
     COALESCE(g.aggregato, TRUE) AS aggregato,

@@ -122,6 +122,7 @@ mart:
           - misura_label
           - unita
           - unita_label
+          - unit_mult
           - valore
           - obs_status
           - aggregato
@@ -144,6 +145,7 @@ mart:
           - misura_label
           - unita
           - unita_label
+          - unit_mult
           - valore
           - obs_status
           - aggregato
@@ -166,6 +168,7 @@ mart:
           - misura_label
           - unita
           - unita_label
+          - unit_mult
           - valore
           - obs_status
           - aggregato

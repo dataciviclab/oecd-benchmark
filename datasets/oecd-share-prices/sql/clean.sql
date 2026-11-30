@@ -15,6 +15,7 @@ SELECT
     normalize_string(MEASURE) AS misura,
     normalize_string(UNIT_MEASURE) AS unita,
     normalize_string(BASE_PER) AS base_periodo,
+    normalize_string(UNIT_MULT) AS unit_mult,
     normalize_string(OBS_STATUS) AS obs_status,
     cast_double(OBS_VALUE) AS valore
 FROM raw_input

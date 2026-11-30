@@ -41,6 +41,7 @@ CONTRACT_COLUMNS = [
     "misura_label",
     "unita",
     "unita_label",
+    "unit_mult",
     "valore",
     "obs_status",
     "aggregato",

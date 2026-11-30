@@ -16,7 +16,9 @@
   grandezza e non vengono unificate.
 - **`obs_status`** è esposto: `A` effettivo, `E` stima, `P` provvisorio, `D`
   differenza, `N` non applicabile. Dove riporto un anno lo indico.
-- Unità **non convertite**: `unita` è il codice della fonte.
+- Unità **non convertite**: `unita` è il codice della fonte e `unit_mult` la
+  scala (`6` = milioni). I valori nei mart sono grezzi: vanno moltiplicati per
+  `10^unit_mult` per leggerli nell'unità fisica.
 
 ## 1. Cuneo fiscale: alto, ma non il più alto
 
@@ -96,10 +98,10 @@ Berlino 23,7 · **Roma 20,0** · Madrid 18,8.
 
 ## Limiti noti
 
-- **`UNIT_MULT` non è trasportato**: `unita` dice `T_CO2E` o `USD_PPP`, ma la
-  scala (milioni, unità) è nella colonna `UNIT_MULT` della fonte e oggi non è nel
-  mart. Nei numeri sopra la scala è dichiarata nell'etichetta; per un uso
-  automatico va portata nel contratto.
+- **Scala da applicare a mano**: `unit_mult` è nel mart, ma i valori non sono
+  riscalati. Roma 2022 vale 19,97 con `unit_mult = 6`, cioè 19,97 milioni di
+  tonnellate, non 19,97 tonnellate. Un consumer che ignora `unit_mult` sbaglia
+  di sei ordini di grandezza.
 - **Aggregati non unificati** tra flow diversi: due righe "OCSE" possono essere
   grandezze diverse.
 - **Copertura per indicatore**: le entrate fiscali coprono 20 paesi, la sanità 8
