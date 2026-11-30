@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "oecd-benchmark",
   "source_repo": "dataciviclab/oecd-benchmark",
-  "updated_at": "2026-11-25",
+  "updated_at": "2026-11-30",
   "gcs": {
     "clean": "year",
     "prefix": "oecd-benchmark/"
@@ -25,7 +25,7 @@
         "end": 2024
       },
       "partitions": {
-        "2026": 3920
+        "2026": 193058
       },
       "columns": [
         {
@@ -33,6 +33,17 @@
           "type": "INTEGER",
           "role": "dimension",
           "semantic_type": "year"
+        },
+        {
+          "name": "ref_area",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "paese",
+          "type": "VARCHAR",
+          "role": "dimension",
+          "semantic_type": "country_code"
         },
         {
           "name": "inquinante",
@@ -55,6 +66,16 @@
           "role": "dimension"
         },
         {
+          "name": "unit_mult",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "obs_status",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
           "name": "valore",
           "type": "DOUBLE",
           "role": "metric"
@@ -64,7 +85,129 @@
         "oecd_air_emissions__mart_emissioni_italia"
       ],
       "last_run": {
-        "at": "2026-11-24T23:59:42.165032+00:00",
+        "at": "2026-11-30T21:19:21.647555+00:00",
+        "year": 2026,
+        "status": "SUCCESS"
+      }
+    },
+    {
+      "slug": "oecd_confronto",
+      "name": "Oecd Confronto",
+      "description": "Superficie di confronto internazionale OECD su tre grain (paese, regione, città) con schema unico: un indicatore per riga, tutte le geografie della fonte, aggregati dichiarati dalla fonte come righe esplicite. Chiave: (anno, ref_area, indicatore, dettaglio, misura, unita). Contratto in docs/BENCHMARK_CONTRACT.md. Le fette canoniche (quale misura, quale unita) sono quelle gia' deliberate in ciascun `mart_benchmark`, ma senza il filtro peer cablato: il peer set e' un filtro di lettura (support/peer_set.csv).\n",
+      "source_id": "dataciviclab_composite",
+      "tags": [
+        "oecd",
+        "benchmark",
+        "confronto",
+        "internazionale",
+        "compose"
+      ],
+      "category": "benchmark",
+      "period": {
+        "start": 1950,
+        "end": 2026
+      },
+      "columns": [
+        {
+          "name": "anno",
+          "type": "INTEGER",
+          "role": "dimension",
+          "semantic_type": "year"
+        },
+        {
+          "name": "ref_area",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "livello",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "ref_area_paese",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "territorio",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "indicatore",
+          "type": "VARCHAR",
+          "role": "dimension",
+          "semantic_type": "indicatore_code"
+        },
+        {
+          "name": "indicatore_label",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "dettaglio",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "dettaglio_label",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "misura",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "misura_label",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "unita",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "unita_label",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "unit_mult",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "valore",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "obs_status",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "aggregato",
+          "type": "BOOLEAN",
+          "role": "dimension"
+        },
+        {
+          "name": "fonte_dataset",
+          "type": "VARCHAR",
+          "role": "dimension"
+        }
+      ],
+      "mart_refs": [
+        "oecd_confronto__mart_confronto_paese",
+        "oecd_confronto__mart_confronto_regione",
+        "oecd_confronto__mart_confronto_citta"
+      ],
+      "last_run": {
+        "at": "2026-11-30T21:27:34.266910+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -175,6 +318,16 @@
           "role": "dimension"
         },
         {
+          "name": "unit_mult",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "obs_status",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
           "name": "valore",
           "type": "DOUBLE",
           "role": "metric"
@@ -185,7 +338,7 @@
         "oecd_education_attainment__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-11-24T23:58:49.319085+00:00",
+        "at": "2026-11-30T21:18:33.092575+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -203,10 +356,10 @@
       "category": "ambiente",
       "period": {
         "start": 1950,
-        "end": 2015
+        "end": 2024
       },
       "partitions": {
-        "2026": 49
+        "2026": 4285
       },
       "columns": [
         {
@@ -214,6 +367,17 @@
           "type": "INTEGER",
           "role": "dimension",
           "semantic_type": "year"
+        },
+        {
+          "name": "ref_area",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "paese",
+          "type": "VARCHAR",
+          "role": "dimension",
+          "semantic_type": "country_code"
         },
         {
           "name": "indicatore",
@@ -232,6 +396,16 @@
           "role": "dimension"
         },
         {
+          "name": "unit_mult",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "obs_status",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
           "name": "valore",
           "type": "DOUBLE",
           "role": "metric"
@@ -241,7 +415,7 @@
         "oecd_forest__mart_forest_italia"
       ],
       "last_run": {
-        "at": "2026-11-24T23:59:43.934311+00:00",
+        "at": "2026-11-30T21:19:28.390155+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -309,6 +483,16 @@
           "role": "dimension"
         },
         {
+          "name": "unit_mult",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "obs_status",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
           "name": "valore",
           "type": "DOUBLE",
           "role": "metric"
@@ -319,7 +503,7 @@
         "oecd_fua_economy__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-11-24T23:59:46.729220+00:00",
+        "at": "2026-11-30T21:19:33.231337+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -387,6 +571,16 @@
           "role": "dimension"
         },
         {
+          "name": "unit_mult",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "obs_status",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
           "name": "valore",
           "type": "DOUBLE",
           "role": "metric"
@@ -397,7 +591,7 @@
         "oecd_fua_ghg__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-11-24T23:59:50.004264+00:00",
+        "at": "2026-11-30T21:19:38.494427+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -418,7 +612,7 @@
         "end": 2024
       },
       "partitions": {
-        "2026": 1150
+        "2026": 46264
       },
       "columns": [
         {
@@ -426,6 +620,17 @@
           "type": "INTEGER",
           "role": "dimension",
           "semantic_type": "year"
+        },
+        {
+          "name": "ref_area",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "paese",
+          "type": "VARCHAR",
+          "role": "dimension",
+          "semantic_type": "country_code"
         },
         {
           "name": "indicatore",
@@ -444,6 +649,16 @@
           "role": "dimension"
         },
         {
+          "name": "unit_mult",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "obs_status",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
           "name": "valore",
           "type": "DOUBLE",
           "role": "metric"
@@ -453,7 +668,7 @@
         "oecd_green_transition__mart_green_transition_italia"
       ],
       "last_run": {
-        "at": "2026-11-24T23:59:45.166935+00:00",
+        "at": "2026-11-30T21:19:30.199794+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -594,6 +809,16 @@
           "role": "dimension"
         },
         {
+          "name": "unit_mult",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "obs_status",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
           "name": "valore",
           "type": "DOUBLE",
           "role": "metric"
@@ -604,7 +829,7 @@
         "oecd_health_expenditure__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-11-25T00:00:51.538061+00:00",
+        "at": "2026-11-30T21:20:39.721229+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -696,6 +921,16 @@
           "role": "dimension"
         },
         {
+          "name": "unit_mult",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "obs_status",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
           "name": "valore",
           "type": "DOUBLE",
           "role": "metric"
@@ -706,7 +941,7 @@
         "oecd_regional_gdp__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-11-25T00:02:30.904945+00:00",
+        "at": "2026-11-30T21:24:17.524271+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -779,6 +1014,16 @@
           "role": "dimension"
         },
         {
+          "name": "unit_mult",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "obs_status",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
           "name": "valore",
           "type": "DOUBLE",
           "role": "metric"
@@ -789,7 +1034,7 @@
         "oecd_share_prices__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-11-25T00:03:05.876788+00:00",
+        "at": "2026-11-30T21:25:32.244180+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -876,6 +1121,11 @@
           "role": "dimension"
         },
         {
+          "name": "unit_mult",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
           "name": "obs_status",
           "type": "VARCHAR",
           "role": "dimension"
@@ -891,7 +1141,7 @@
         "oecd_tax_revenue__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-11-25T00:03:08.123505+00:00",
+        "at": "2026-11-30T21:25:34.617966+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -993,6 +1243,16 @@
           "role": "dimension"
         },
         {
+          "name": "unit_mult",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "obs_status",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
           "name": "valore",
           "type": "DOUBLE",
           "role": "metric"
@@ -1003,7 +1263,7 @@
         "oecd_taxing_wages__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-11-25T00:04:22.558698+00:00",
+        "at": "2026-11-30T21:27:11.465040+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1023,7 +1283,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 323703
+        "2026": 323721
       },
       "columns": [
         {
@@ -1104,6 +1364,16 @@
           "role": "dimension"
         },
         {
+          "name": "unit_mult",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "obs_status",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
           "name": "valore",
           "type": "DOUBLE",
           "role": "metric"
@@ -1114,7 +1384,7 @@
         "oecd_unemployment__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-11-25T00:04:28.096002+00:00",
+        "at": "2026-11-30T21:27:17.706895+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1129,7 +1399,53 @@
       "year": 2026,
       "primary_key": [
         "anno",
+        "ref_area",
         "inquinante",
+        "misura",
+        "unita"
+      ]
+    },
+    {
+      "slug": "oecd_confronto__mart_confronto_citta",
+      "dataset": "oecd_confronto",
+      "table": "mart_confronto_citta",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "ref_area",
+        "indicatore",
+        "dettaglio",
+        "misura",
+        "unita"
+      ]
+    },
+    {
+      "slug": "oecd_confronto__mart_confronto_paese",
+      "dataset": "oecd_confronto",
+      "table": "mart_confronto_paese",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "ref_area",
+        "indicatore",
+        "dettaglio",
+        "misura",
+        "unita"
+      ]
+    },
+    {
+      "slug": "oecd_confronto__mart_confronto_regione",
+      "dataset": "oecd_confronto",
+      "table": "mart_confronto_regione",
+      "layout": "year",
+      "year": 2026,
+      "primary_key": [
+        "anno",
+        "ref_area",
+        "indicatore",
+        "dettaglio",
         "misura",
         "unita"
       ]
@@ -1177,6 +1493,7 @@
       "year": 2026,
       "primary_key": [
         "anno",
+        "ref_area",
         "indicatore",
         "unita"
       ]
@@ -1241,6 +1558,7 @@
       "year": 2026,
       "primary_key": [
         "anno",
+        "ref_area",
         "indicatore",
         "unita"
       ]
