@@ -73,7 +73,7 @@ run-batch: generate-fua-lookup
 run-compose: generate-geo-lookup
 	@for f in $(COMPOSES); do \
 		echo "→ $$f"; \
-		$(TOOLKIT) run --config "$$f" --years $(YEARS_COMMA) || exit 1; \
+		$(TOOLKIT) run --config "$$f" || exit 1; \
 	done
 
 .PHONY: run-all
