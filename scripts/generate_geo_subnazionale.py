@@ -110,7 +110,7 @@ def _classify(code: str, *, is_city: bool) -> tuple[bool, str | None, str]:
         return True, None, "totale nazionale (codice ISO3)"
     if len(code) <= 2:
         return True, None, "totale nazionale o aggregazione"
-    if code.endswith("ZZ") or code.endswith("ZZZ"):
+    if code.endswith(("ZZ", "ZZZ")):
         return True, None, "codice NUTS extra-regio o totale"
     if code[:2] not in ISO2_TO_ISO3:
         return True, None, "prefisso senza paese noto"

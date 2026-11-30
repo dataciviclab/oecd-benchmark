@@ -46,18 +46,18 @@ class TestDatasetYmlContract:
         return name, path, data
 
     def test_schema_version(self, dataset_entry):
-        name, path, data = dataset_entry
+        name, _path, data = dataset_entry
         assert "schema_version" in data, f"{name}: manca schema_version"
 
     def test_dataset_section(self, dataset_entry):
-        name, path, data = dataset_entry
+        name, _path, data = dataset_entry
         assert "dataset" in data, f"{name}: manca sezione dataset"
         ds = data["dataset"]
         for field in ("name", "years", "tags", "category"):
             assert field in ds, f"{name}: dataset manca campo '{field}'"
 
     def test_raw_section(self, dataset_entry):
-        name, path, data = dataset_entry
+        name, _path, data = dataset_entry
         assert "raw" in data, f"{name}: manca sezione raw"
         raw = data["raw"]
         assert "sources" in raw, f"{name}: raw manca 'sources'"
@@ -87,7 +87,7 @@ class TestDatasetYmlContract:
             assert sql_path.exists(), f"{name}: mart SQL non trovato: {table['sql']}"
 
     def test_validation_section(self, dataset_entry):
-        name, path, data = dataset_entry
+        name, _path, data = dataset_entry
         assert "validation" in data, f"{name}: manca sezione validation"
         val = data["validation"]
         assert "fail_on_error" in val, f"{name}: validation manca 'fail_on_error'"
@@ -106,13 +106,13 @@ class TestRequiredColumns:
         return name, path, data
 
     def test_clean_required_columns(self, dataset_entry):
-        name, path, data = dataset_entry
+        name, _path, data = dataset_entry
         clean = data.get("clean", {})
         rc = clean.get("required_columns", [])
         assert len(rc) > 0, f"{name}: clean.required_columns vuoto"
 
     def test_mart_required_tables(self, dataset_entry):
-        name, path, data = dataset_entry
+        name, _path, data = dataset_entry
         mart = data.get("mart", {})
         rt = mart.get("required_tables", [])
         assert len(rt) > 0, f"{name}: mart.required_tables vuoto"
@@ -134,7 +134,7 @@ class TestValidationRules:
         return name, path, data
 
     def test_clean_has_min_rows(self, dataset_entry):
-        name, path, data = dataset_entry
+        name, _path, data = dataset_entry
         validate = data.get("clean", {}).get("validate", {})
         assert "min_rows" in validate, f"{name}: clean.validate manca min_rows"
         assert validate["min_rows"] > 0, f"{name}: min_rows deve essere > 0"
@@ -142,13 +142,13 @@ class TestValidationRules:
     def test_clean_has_primary_key(self, dataset_entry):
         """primary_key = guardrail anti-duplicati: la fonte SDMX ha dimensioni che
         collassano sulla stessa chiave se non proiettate nel clean."""
-        name, path, data = dataset_entry
+        name, _path, data = dataset_entry
         validate = data.get("clean", {}).get("validate", {})
         pk = validate.get("primary_key", [])
         assert pk, f"{name}: clean.validate.primary_key mancante"
 
     def test_mart_table_rules(self, dataset_entry):
-        name, path, data = dataset_entry
+        name, _path, data = dataset_entry
         mart = data.get("mart", {})
         validate = mart.get("validate", {})
         table_rules = validate.get("table_rules", {})
@@ -157,7 +157,7 @@ class TestValidationRules:
             assert tname in table_rules, f"{name}: mart manca table_rules per '{tname}'"
 
     def test_mart_table_rules_have_primary_key(self, dataset_entry):
-        name, path, data = dataset_entry
+        name, _path, data = dataset_entry
         mart = data.get("mart", {})
         table_rules = mart.get("validate", {}).get("table_rules", {})
         for table in mart.get("tables", []):
