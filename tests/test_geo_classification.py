@@ -7,13 +7,7 @@ paese noto **blocca** la generazione, non diventa un aggregato. Senza test, il
 
 from __future__ import annotations
 
-import pathlib
-import sys
-
-ROOT = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "scripts"))
-
-import generate_geo_subnazionale as geo  # noqa: E402
+import generate_geo_subnazionale as geo
 
 
 class TestClassify:

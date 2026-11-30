@@ -2,7 +2,14 @@
 
 from __future__ import annotations
 
+import pathlib
+import sys
+
 import pytest
+
+# Gli script del repo non sono un package: i test di classificazione importano
+# `generate_geo_subnazionale` come modulo.
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "scripts"))
 
 
 def pytest_configure(config: pytest.Config) -> None:
