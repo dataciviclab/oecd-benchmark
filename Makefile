@@ -13,6 +13,7 @@ YEARS_COMMA = $(shell echo $(YEARS) | tr ' ' ',')
 
 # --- Dataset discovery ------------------------------------------------------
 DATASETS := $(shell find datasets -name dataset.yml 2>/dev/null | sort)
+COMPOSES := $(shell find compose -name dataset.yml 2>/dev/null | sort)
 
 # --- Standard interface (ADR-001, workflows.md) ------------------------------
 
@@ -26,7 +27,7 @@ test:
 
 .PHONY: check
 check:
-	@for f in $(DATASETS); do \
+	@for f in $(DATASETS) $(COMPOSES); do \
 		echo "→ $$f"; \
 		$(TOOLKIT) run preflight --config "$$f" > /dev/null 2>&1 || exit 1; \
 	done
@@ -42,6 +43,13 @@ generate-fua-lookup:
 	else \
 		echo "FUA lookup already exists"; \
 	fi
+
+# Lookup geografiche del contratto benchmark (richiedono i clean gia' costruiti).
+# L'ordine conta: la sub-nazionale valida i paesi contro geo_lookup.csv.
+.PHONY: generate-geo-lookup
+generate-geo-lookup:
+	$(PYTHON) scripts/generate_geo_lookup.py
+	$(PYTHON) scripts/generate_geo_subnazionale.py
 
 # --- Run pipeline -----------------------------------------------------------
 
@@ -59,12 +67,23 @@ run-batch: generate-fua-lookup
 		echo "Nessun dataset da processare"; \
 	fi
 
+# Compose: legge i clean dei dataset fratelli, quindi va dopo `run`.
+.PHONY: run-compose
+run-compose:
+	@for f in $(COMPOSES); do \
+		echo "→ $$f"; \
+		$(TOOLKIT) run --config "$$f" --years $(YEARS_COMMA) || exit 1; \
+	done
+
+.PHONY: run-all
+run-all: run run-compose
+
 .PHONY: run-%
 run-%: generate-fua-lookup
 	$(TOOLKIT) run --config datasets/$*/dataset.yml --years $(YEARS_COMMA)
 
 .PHONY: pipeline
-pipeline: test run
+pipeline: test run-all
 	@echo "✅ Pipeline complete"
 
 # --- Status / diagnostics ----------------------------------------------------

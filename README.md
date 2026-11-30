@@ -8,20 +8,22 @@ Questi dati rispondono a domande concrete: quanto inquina Roma rispetto a Londra
 
 | Dataset | Righe (clean) | Periodo | Copertura | Unità | Granularità |
 |---|---|---|---|---|---|
-| Emissioni GHG (FUA) | 1.592.640 | 1990–2024 | Globale (FUA) | t CO₂ eq | Città |
-| Emissioni inquinanti (EPI) | 3.920 | 1990–2024 | Italia | t, indici | Nazionale |
-| Foreste | 49 | 1950–2015 | Italia | m³, % | Nazionale |
-| Transizione verde | 1.150 | 1990–2024 | Italia | mista | Nazionale |
-| PIL FUA | 57.331 | 2000–2023 | Europa (FUA) | USD PPP | Città |
-| PIL Regionale | 966.046 | 1980–2025 | Globale (TL2) | USD PPP | Regioni |
+| Emissioni GHG (FUA) | 1.592.640 | 1990–2024 | Mondo (2.528 FUA) | t CO₂ eq | Città |
+| Emissioni inquinanti (EPI) | 193.058 | 1990–2024 | Mondo (60 aree) | t, indici | Nazionale |
+| Foreste | 4.285 | 1950–2024 | Mondo (41 aree) | m³, % | Nazionale |
+| Transizione verde | 46.264 | 1990–2024 | Mondo (92 aree) | mista | Nazionale |
+| PIL FUA | 57.331 | 2000–2023 | Europa (553 FUA) | USD PPP | Città |
+| PIL Regionale | 966.741 | 1980–2025 | Mondo (3.398 regioni) | USD PPP | Regioni |
 | Spesa Sanitaria | 2.466.028 | 1970–2025 | 8 paesi OCSE (G7 + Spagna) | % PIL, USD PPP | Nazionale |
-| Istruzione | 328.485 | 2000–2025 | Globale (TL2) | % | Regioni |
-| Disoccupazione | 323.577 | 1953–2026 | G7 + OCSE | % | Nazionale |
-| Entrate Fiscali | 1.496.211 | 1965–2022 | 20 OCSE | % PIL | Nazionale |
-| Cuneo Fiscale | 123.968 | 2000–2025 | G7 | % | Nazionale |
-| Prezzi Azionari | 4.663 | 1955–2026 | Italia + 5 benchmark | Indice 2015=100 | Nazionale |
+| Istruzione | 328.485 | 2000–2025 | Mondo (952 regioni) | % | Regioni |
+| Disoccupazione | 323.721 | 1953–2026 | OCSE (43 aree) | % | Nazionale |
+| Entrate Fiscali | 1.496.211 | 1965–2022 | OCSE (39 aree) | % PIL | Nazionale |
+| Cuneo Fiscale | 123.968 | 2000–2025 | OCSE (40 aree) | % | Nazionale |
+| Prezzi Azionari | 4.669 | 1955–2026 | Italia + 5 benchmark | Indice 2015=100 | Nazionale |
 
 > **Nota metriche**: `Righe (clean)` = righe del parquet **clean** pubblicato (non dei mart). La colonna è cambiata rispetto alle versioni precedenti (che riportavano i mart): i numeri non sono confrontabili col passato.
+
+> **Nota copertura**: `oecd_air_emissions`, `oecd_forest` e `oecd_green_transition` erano limitati all'Italia da un filtro `REF_AREA=ITA` nel fetch. Il filtro è stato rimosso: ora coprono tutti i paesi della fonte. I mart `*_italia` restano ancorati all'Italia.
 
 > **Nota unità**: Entrate fiscali sono espresse come **% del PIL** (T_SPLIT, settore S13). Non più miliardi EUR — il cambio rende il confronto internazionale diretto.
 
@@ -34,6 +36,39 @@ Questi dati rispondono a domande concrete: quanto inquina Roma rispetto a Londra
 - Qual è il tasso di disoccupazione giovanile italiano rispetto alla media OCSE?
 - Quanto incide il cuneo fiscale sul reddito da lavoro in Italia vs Germania?
 - Come è cambiata la composizione delle entrate fiscali italiane in 20 anni?
+
+## Superficie di confronto (`oecd_confronto`)
+
+I dataset qui sopra hanno schemi diversi (paese / regione / città). Il compose
+`compose/oecd-confronto/` produce **tre tabelle con lo stesso schema**, una per
+grain:
+
+| Tabella | Grain | Esempio di `ref_area` |
+|---|---|---|
+| `mart_confronto_paese` | paese | `ITA` |
+| `mart_confronto_regione` | regione (TL2) | `ITC4` |
+| `mart_confronto_citta` | città (FUA) | `IT001F` |
+
+```
+anno, ref_area, livello, ref_area_paese, territorio, indicatore, dettaglio,
+misura, unita, valore, aggregato, fonte_dataset, ...
+```
+
+Gli aggregati della fonte (media OCSE, UE, G7, ...) restano righe esplicite con
+`aggregato = true`, con il codice originale: non vengono unificati tra flow
+diversi. Il paniere di confronto è un filtro di lettura
+(`compose/oecd-confronto/support/peer_set.csv`), non un filtro cablato nei dati.
+
+Contratto completo, regole e ricetta per aggiungere un indicatore:
+[`docs/BENCHMARK_CONTRACT.md`](docs/BENCHMARK_CONTRACT.md).
+
+```sql
+SELECT anno, ref_area, misura, valore
+FROM read_parquet('out/data/mart/oecd_confronto/2026/mart_confronto_paese.parquet')
+WHERE indicatore = 'cuneo_fiscale'
+  AND unita = 'PT_WG_EARN_G'
+  AND ref_area IN ('ITA', 'DEU', 'FRA', 'ESP');
+```
 
 ## Come accedere
 

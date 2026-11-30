@@ -42,7 +42,7 @@ clean:
     quote: '"'
     escape: '"'  # CSV OECD: auto-detect sbaglia il dialect (righe perse)
     nullstr: "Not applicable"
-  required_columns: [anno, mese, periodo, ref_area, paese, unita, base_periodo, valore]
+  required_columns: [anno, mese, periodo, ref_area, paese, unita, base_periodo, valore, obs_status]
   validate:
     primary_key: [anno, mese, ref_area, misura, unita, base_periodo]
     not_null: [anno, ref_area, valore]

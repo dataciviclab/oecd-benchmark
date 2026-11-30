@@ -1,153 +1,122 @@
-# OECD Data Analysis — Report
+# OECD — analisi corrente
 
-**Data**: 2026-09-27
-**Dataset analizzati**: 5 (GHG, FUA Economy, Health Expenditure, Regional GDP, Education Attainment)
+**Snapshot dati**: run 2026 · **Fonte**: OECD Data Explorer (SDMX) · **Superficie**:
+`oecd_confronto` (tre mart paese/regione/città, schema unico)
 
-> ⚠️ **Report parziale e datato.** Copre 5 dei **12** dataset oggi nel repo e non è
-> stato riaggiornato dopo l'aggiunta di Disoccupazione, Entrate Fiscali, Cuneo
-> Fiscale, Prezzi Azionari, Emissioni inquinanti (EPI), Foreste e Transizione
-> verde. I numeri riflettono i dati al 2026-09-27: usare i parquet pubblicati
-> (`registry/registry.json`) per i valori correnti.
+> Questo documento sostituisce il report del 2026-09-27, che copriva 5 dataset su
+> 12 ed era costruito sui mart per-dataset. I numeri qui sotto vengono da
+> `mart_confronto_*`, quindi sono riproducibili con una query.
 
----
+## Metodo
 
-## 1. Emissioni GHG — Città italiane vs mondiali
+- **Fette canoniche** dichiarate in [`BENCHMARK_CONTRACT.md`](BENCHMARK_CONTRACT.md):
+  niente indicatori scelti a occhio, ogni serie è una fetta esplicita.
+- **Aggregati come righe**: la media OCSE resta una riga con `aggregato = true` e
+  il codice della fonte (`OECD_REP`, `OECD`, …). Le due sigle non sono la stessa
+  grandezza e non vengono unificate.
+- **`obs_status`** è esposto: `A` effettivo, `E` stima, `P` provvisorio, `D`
+  differenza, `N` non applicabile. Dove riporto un anno lo indico.
+- Unità **non convertite**: `unita` è il codice della fonte.
 
-### Posizionamento Italia
-| Città | Emissioni 2022 (Mt CO2e) | Ranking mondiale |
+## 1. Cuneo fiscale: alto, ma non il più alto
+
+Lavoratore singolo, 100% del salario medio, % del costo del lavoro (2025, `A`):
+
+| Paese | Cuneo |
+|---|---|
+| Germania | 49,3 |
+| Francia | 47,2 |
+| **Italia** | **45,8** |
+| Spagna | 41,4 |
+| Media OCSE (`OECD_REP`) | 35,1 |
+
+L'Italia sta 10,7 punti sopra la media OCSE, ma **sotto** Germania e Francia. Nel
+2000 era il contrario: Italia 47,1 contro Germania 52,9 e Francia 50,4. In
+venticinque anni l'Italia è scesa di 1,3 punti, Germania e Francia di 3,6 e 3,2.
+
+## 2. Sanità: l'Italia è ultima del gruppo
+
+Spesa sanitaria in % del PIL (2024):
+
+| Paese | % PIL |
+|---|---|
+| USA | 17,2 |
+| Germania | 12,2 |
+| Canada | 11,5 |
+| Francia | 11,3 |
+| Regno Unito | 11,1 |
+| Giappone | 10,4 |
+| Spagna | 9,2 |
+| **Italia** | **8,5** |
+
+3,7 punti sotto la Germania. Il dato 2025 esiste ma è `P` (provvisorio): Italia
+8,4, Germania 12,7.
+
+## 3. Disoccupazione: il quadro si è ribaltato
+
+2026, tasso totale destagionalizzato:
+
+| Area | Tasso | Stato |
 |---|---|---|
-| Roma | 20.0 | 67° |
-| Milano | 18.9 | 72° |
-| Torino | 8.9 | 170° |
-| Ravenna | 7.4 | 203° |
-| Brindisi | 7.0 | 220° |
+| Germania | 4,0 | `A` |
+| USA | 4,2 | `A` |
+| **Italia** | **5,9** | `A` |
+| Francia | 8,3 | `A` |
+| Spagna | 10,2 | `A` |
+| G7 | 4,5 | `E` |
+| OCSE | 5,0 | `E` |
 
-### Confronto con capitali europee
-| Città | Emissioni 2022 (Mt CO2e) |
-|---|---|
-| London | 37.0 |
-| Paris | 36.1 |
-| Berlin | 23.7 |
-| **Roma** | **20.0** |
-| **Milano** | **18.9** |
-| Madrid | 18.8 |
-| Barcelona | 14.5 |
+L'Italia è sopra la media OCSE ma **sotto** Francia e Spagna: nel confronto
+europeo la "maglia nera" non regge più. Gli aggregati G7/OCSE sono stime.
 
-**Insight**: Le città italiane sono nella media europea, molto più basse delle americane (LA: 131 Mt, NY: 112 Mt).
+## 4. Entrate fiscali: sopra la Germania
 
-### Evoluzione temporale (1990-2024)
-- Roma: -14% (22.0 → 18.9 Mt)
-- Milano: -1% (18.1 → 17.8 Mt) — stagnante
-- Trend positivo generale, ma lento
+% del PIL (2022): Francia 46,1 · **Italia 42,9** · Germania 39,3 · Spagna 37,5 ·
+Regno Unito 35,3 · USA 27,7. L'aggregato `OECD_REP` è fermo al 2021 (34,8): i
+paesi hanno un anno in più della media.
 
-### Emissioni per settore (Italia, 2022)
-| Settore | Media Mt CO2e | % del totale |
-|---|---|---|
-| Industria | 0.51 | 24.4% |
-| Manifattura | 0.49 | 23.4% |
-| Trasporto stradale | 0.45 | 21.4% |
-| Trasporti | 0.45 | 21.6% |
-| Edilizia | 0.45 | 21.4% |
-| Energia | 0.44 | 21.1% |
-| Rifiuti | 0.13 | 6.3% |
-| Agricoltura | 0.11 | 5.2% |
+## 5. Ambiente e innovazione
 
-### Variazione per settore (1990 vs 2022)
-| Settore | Var % |
-|---|---|
-| Manifattura | **-43.9%** |
-| Industria | **-42.6%** |
-| Energia | -32.8% |
-| Agricoltura | -31.3% |
-| Edilizia | -15.4% |
-| Rifiuti | -3.9% |
-| Trasporti | **+6.4%** ⚠️ |
+**Emissioni PM2,5 per unità di PIL** (2024, kg per unità di PIL PPP):
+Germania 0,88 · Regno Unito 0,78 · Spagna 1,84 · **Italia 2,07** · Francia 2,52 ·
+USA 12,1 (2023). L'Italia è nella fascia alta europea, ma lontana dagli USA.
 
-**Insight critico**: I trasporti sono l'unico settore in crescita (+6.4%). Industria e manifattura hanno ridotto le emissioni del 43%.
+**Brevetti rinnovabili per milione di abitanti** (2023): Germania 1,87 ·
+Giappone 1,37 · Spagna 1,37 · Francia 1,08 · media OCSE 1,03 · USA 0,81 ·
+**Italia 0,65**.
 
----
+## 6. Sotto il livello paese
 
-## 2. PIL Pro Capite — FUA italiane
+**PIL pro capite regionale**, 2024, USD PPP a prezzi correnti:
+Île-de-France 99.974 · Baviera 84.631 · **Lombardia 82.446** ·
+Baden-Württemberg 81.796 · Catalogna 65.421.
 
-### Top 10 città italiane (USD PPP, 2022)
-| Città | PIL pro capite |
-|---|---|
-| Milano | $148,811 |
-| Modena | $132,675 |
-| Bologna | $130,882 |
-| Roma | $130,468 |
-| Reggio nell'Emilia | $129,948 |
-| Brescia | $128,952 |
-| Bergamo | $126,791 |
-| Parma | $124,504 |
-| Firenze | $123,982 |
-| Genova | $119,752 |
+**Emissioni urbane GHG**, 2022, Mt CO2eq: Londra 37,0 · Parigi 36,1 ·
+Berlino 23,7 · **Roma 20,0** · Madrid 18,8.
 
-**Insight**: L'Emilia-Romagna domina con 4 città nei top 10. Milano è competitiva con le capitali europee.
+## Limiti noti
 
----
+- **`UNIT_MULT` non è trasportato**: `unita` dice `T_CO2E` o `USD_PPP`, ma la
+  scala (milioni, unità) è nella colonna `UNIT_MULT` della fonte e oggi non è nel
+  mart. Nei numeri sopra la scala è dichiarata nell'etichetta; per un uso
+  automatico va portata nel contratto.
+- **Aggregati non unificati** tra flow diversi: due righe "OCSE" possono essere
+  grandezze diverse.
+- **Copertura per indicatore**: le entrate fiscali coprono 20 paesi, la sanità 8
+  (G7 + Spagna), le città 1.177 FUA. Non è un panel completo.
+- **Revisioni**: OECD rivede le serie. Ogni numero vale per lo snapshot 2026.
 
-## 3. Istruzione Terziaria — Disuguaglianze regionali
+## Riprodurre
 
-### Regioni italiane (pop. 25-64 con istruzione terziaria, 2022)
-| Regione | % |
-|---|---|
-| Lazio | 26.7% |
-| Emilia-Romagna | 22.8% |
-| Marche | 22.6% |
-| Umbria | 22.5% |
-| Liguria | 22.3% |
-| Lombardy | 21.8% |
-| ... | ... |
-| Campania | 16.9% |
-| Calabria | 16.6% |
-| Apulia | 16.2% |
-| Sicilia | 15.2% |
+```sql
+-- cuneo fiscale, peer set core_eu + media OCSE
+SELECT anno, ref_area, round(valore, 1) AS cuneo
+FROM read_parquet('out/data/mart/oecd_confronto/2026/mart_confronto_paese.parquet')
+WHERE indicatore = 'cuneo_fiscale' AND misura = 'AV_TW' AND unita = 'PT_COS_LB'
+  AND anno = 2025
+  AND (ref_area IN ('ITA','DEU','FRA','ESP') OR ref_area = 'OECD_REP')
+ORDER BY cuneo DESC;
+```
 
-**Disuguaglianza Nord-Sud**: 21.3% vs 17.8% (3.5 punti)
-
-**Insight**: Il divario è enorme — Lazio ha quasi il doppio della Sicilia. Media italiana (~20%) sotto la media OCSE (~35%).
-
----
-
-## 4. Spesa Sanitaria — Italia in crescita
-
-### Evoluzione % PIL
-| Anno | % PIL |
-|---|---|
-| 1988 | 6.6% |
-| 2000 | 7.5% |
-| 2010 | 8.9% |
-| 2020 | 9.6% (COVID) |
-| 2024 | 8.5% |
-
-**Insight**: La spesa è cresciuta del 29% in 36 anni. Il COVID ha causato un picco temporaneo al 9.6%.
-
----
-
-## 5. Key Findings per il Lab
-
-### 🎯 Priorità analisi
-1. **Trasporti**: unico settore in crescita (+6.4%) — candidato per investigazione
-2. **Disuguaglianza Nord-Sud**: istruzione e PIL mostrano divari strutturali
-3. **Competitività Milano**: PIL pro capite al livello delle capitali europee
-4. **Emissioni contenute**: l'Italia è sotto la media europea — potenziale narrative
-
-### 🔗 Intrecci possibili con dataset Lab
-- `terna_emissioni_co2`: confronto emissioni elettriche vs totali
-- `rifiuti-urbani`: correlazione gestione rifiuti vs emissioni GHG
-- `pil-intelligence`: confronto PIL regionale italiano con OECD
-- `open-conto-annuale`: spesa sanitaria PA vs dati OECD
-
-### 📊 Dataset pronti per pubblicazione
-I 5 dataset analizzati sono processati e validati, pronti per:
-- Analisi SQL nel toolkit
-- Export parquet per DuckDB
-- Integrazione in dashboard o report
-
-> Nota: il repo conta ora **12** dataset (vedi README e `registry/registry.json`);
-> questo report resta l'analisi dei primi 5.
-
----
-
-*Report generato automaticamente dai dati OECD processati il 2026-09-27*
+> Nota: `PT_COS_LB` è l'unità usata nei numeri sopra (costo del lavoro). Se la
+> query non torna, controlla l'unità: il mart non converte.

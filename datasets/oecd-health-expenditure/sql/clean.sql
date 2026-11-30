@@ -33,6 +33,7 @@ SELECT
     normalize_string(ASSET_TYPE_label) AS asset_type_label,
     normalize_string(PRICE_BASE) AS price_base,
     normalize_string(PRICE_BASE_label) AS price_base_label,
+    normalize_string(OBS_STATUS) AS obs_status,
     cast_double(OBS_VALUE) AS valore
 FROM raw_input
 WHERE TIME_PERIOD IS NOT NULL

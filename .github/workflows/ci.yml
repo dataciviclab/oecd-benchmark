@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - "datasets/**"
+      - "compose/**"
+      - "scripts/**"
+      - "tests/**"
       - "**/*.py"
       - "**/*.yml"
       - "**/*.yaml"
@@ -11,6 +14,25 @@ on:
       - "**/Makefile"
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dataciviclab/.github/actions/python-setup@main
+        with:
+          python-version: "3.12"
+          extra-packages: -e ".[dev,pipeline]"
+
+      # I test che richiedono il mart costruito si auto-saltano: qui girano
+      # i gate di config (contratto benchmark, lookup, peer set).
+      - uses: dataciviclab/.github/actions/python-ci@main
+        with:
+          lint_paths: "tests/ scripts/"
+          mypy_paths: ""
+          test_dir: "tests"
+          pytest_args: "-v --tb=short"
+
   detect:
     runs-on: ubuntu-latest
     outputs:
@@ -22,7 +44,8 @@ jobs:
       - uses: dataciviclab/.github/actions/detect-changed-datasets@main
         id: detect
         with:
-          paths: "datasets"
+          # compose incluso: una modifica al contratto va validata come un dataset
+          paths: "datasets compose"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -31,6 +54,6 @@ jobs:
     if: needs.detect.outputs.found == 'true'
     uses: dataciviclab/.github/.github/workflows/dataset-config-check-reusable.yml@main
     with:
-      install: "pip install -e .\"[dev]\""
+      install: 'pip install -e ".[dev,pipeline]"'
       configs: ${{ needs.detect.outputs.dirs }}
       years: "from-config"
