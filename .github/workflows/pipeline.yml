@@ -5,6 +5,12 @@ on:
     types: [closed]
     paths:
       - "datasets/**"
+      # Il compose e le lookup sono codice che produce i mart: senza questi
+      # path una PR che tocca solo compose/ non farebbe mai girare il run.
+      - "compose/**"
+      - "scripts/**"
+      - "Makefile"
+      - "pyproject.toml"
   schedule:
     - cron: "0 6 1 * *"
   workflow_dispatch:
