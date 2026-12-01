@@ -10,6 +10,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from lab_connectors.formatters import fmt_pct
+
 from sources import load_mart
 
 st.title("🎓 Istruzione")

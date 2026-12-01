@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from lab_connectors.duckdb.sql_page import render_sql_query
+
 from sources import PREFIX, _registry
 
 render_sql_query(
