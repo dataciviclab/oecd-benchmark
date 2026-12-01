@@ -79,6 +79,15 @@ pip install -e ".[dashboard]"
 streamlit run dashboard/app.py
 ```
 
+Oppure in container (il build context è la radice del repo):
+```bash
+docker build -f dashboard/Dockerfile -t oecd-dashboard .
+docker run --rm -p 8501:8501 oecd-dashboard
+```
+
+La pagina **Confronto internazionale** legge `oecd_confronto`: un indicatore,
+il paniere di `peer_set.csv`, i tre grain (paese, regione, città).
+
 ### Query SQL (DuckDB)
 ```python
 import duckdb

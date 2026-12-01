@@ -9,7 +9,7 @@ import altair as alt
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from sources import load_mart
+from sources import load_mart, peer_codes
 
 st.title("🏛️ Fisco")
 st.markdown("Entrate fiscali e struttura del cuneo fiscale italiano.")
@@ -111,14 +111,15 @@ with tab2:
 
     try:
         df_wages = load_mart("taxing_wages", "mart_benchmark")
-        g7_codes = ["ITA", "DEU", "FRA", "GBR", "USA", "JPN", "CAN"]
+        # Paniere dal contratto (peer_set.csv), non cablato nella pagina.
+        g7_codes = peer_codes("g7")
         g7_names = {
             "ITA": "Italia", "DEU": "Germania", "FRA": "Francia",
             "GBR": "UK", "USA": "USA", "JPN": "Giappone", "CAN": "Canada"
         }
 
         g7 = df_wages[df_wages["ref_area"].isin(g7_codes)].copy()
-        g7["paese"] = g7["ref_area"].map(g7_names)
+        g7["paese"] = g7["ref_area"].map(g7_names).fillna(g7["ref_area"])
 
         # Seleziona indicatori chiave
         indicators = g7["misura"].unique()

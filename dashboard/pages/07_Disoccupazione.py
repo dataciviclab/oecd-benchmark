@@ -10,7 +10,8 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from lab_connectors.formatters import fmt_pct
-from sources import load_mart
+
+from sources import load_mart, peer_codes
 
 st.title("👷 Disoccupazione")
 st.markdown("Tasso di disoccupazione Italia confrontato con paesi G7.")
@@ -47,7 +48,8 @@ st.markdown("### Confronto paesi G7 (ultimi dati disponibili)")
 
 try:
     df_bench = load_mart("unemployment", "mart_benchmark")
-    g7_codes = ["ITA", "DEU", "FRA", "GBR", "USA", "JPN", "CAN", "OECD"]
+    # Paniere dal contratto (peer_set.csv), non cablato nella pagina.
+    g7_codes = peer_codes("g7") + ["OECD"]
     g7_names = {
         "ITA": "Italia", "DEU": "Germania", "FRA": "Francia",
         "GBR": "UK", "USA": "USA", "JPN": "Giappone", "CAN": "Canada",
@@ -60,8 +62,8 @@ try:
     }
 
     g7 = df_bench[df_bench["ref_area"].isin(g7_codes)].copy()
-    g7["paese"] = g7["ref_area"].map(g7_names)
-    g7["colore"] = g7["ref_area"].map(g7_colors)
+    g7["paese"] = g7["ref_area"].map(g7_names).fillna(g7["ref_area"])
+    g7["colore"] = g7["ref_area"].map(g7_colors).fillna("#457b9d")
 
     # Prendi ultimo anno disponibile per ogni paese
     latest = g7.sort_values("anno", ascending=False).drop_duplicates("ref_area")

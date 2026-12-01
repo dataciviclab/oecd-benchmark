@@ -1,0 +1,12 @@
+# Ruff per la dashboard Streamlit.
+#
+# Le pagine catturano `Exception` di proposito: ogni sezione avvolge le proprie
+# query in try/except e mostra un warning, così un errore su un pannello non
+# abbatte l'intera dashboard. Con la ruff della CI (0.17) BLE001 è attivo:
+# verificato con `ruff check --isolated dashboard/` (29 errori) e soppresso da
+# questo file.
+#
+# Nota: ruff non fa merge tra config annidati. Se un giorno arriva un
+# `[tool.ruff]` alla radice, questo file va riconciliato, non lasciato a sé.
+[lint]
+ignore = ["BLE001"]

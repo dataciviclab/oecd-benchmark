@@ -19,6 +19,9 @@ pages = {
     "Panoramica": [
         st.Page("pages/01_Panoramica.py", title="Panoramica", icon="📊", default=True),
     ],
+    "Confronto": [
+        st.Page("pages/09_Confronto.py", title="Confronto internazionale", icon="🌍"),
+    ],
     "Dati per tema": [
         st.Page("pages/02_Emissioni.py", title="Emissioni GHG", icon="🏭"),
         st.Page("pages/03_Economia.py", title="PIL FUA", icon="💰"),
@@ -35,9 +38,9 @@ pages = {
 pg = st.navigation(pages, position="sidebar")
 
 st.sidebar.markdown("---")
-st.sidebar.caption("Dati: OECD SDMX API")
+st.sidebar.caption("Dati: OECD SDMX API · superficie `oecd_confronto`")
 st.sidebar.caption(
-    "Dataset: GHG, Economy, Health, Education, Unemployment, Tax"
+    "8 indicatori su 3 grain (paese, regione, città), aggregati dichiarati"
 )
 st.sidebar.caption("[DataCivicLab](https://dataciviclab.org/) · CC BY 4.0")
 

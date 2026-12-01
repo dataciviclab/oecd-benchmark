@@ -17,7 +17,10 @@ st.markdown("PIL e produttività del lavoro per Functional Urban Area.")
 # --- Filtri ---
 col1, col2 = st.columns(2)
 with col1:
-    anno = st.slider("Anno", min_value=2000, max_value=2023, value=2022)
+    _anni = load_mart("economy", "mart_italia")["anno"]
+    anno = st.slider(
+        "Anno", int(_anni.min()), int(_anni.max()), int(_anni.max())
+    )
 with col2:
     misura = st.selectbox("Indicatore", ["LAB_PROD", "GDP"], format_func=lambda x: "Produttività" if x == "LAB_PROD" else "PIL totale")
 

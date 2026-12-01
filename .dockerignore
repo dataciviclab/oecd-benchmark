@@ -1,0 +1,15 @@
+# Il build context e' la radice del repo (dashboard/Dockerfile).
+# Esclude dati e cache: senza questo `out/` (GB di parquet) finisce nel context
+# a ogni build e `__pycache__` viene copiato nell'immagine.
+
+out/
+.git/
+_local/
+.ruff_cache/
+.pytest_cache/
+**/__pycache__/
+**/*.py[cod]
+batch.txt
+coverage.xml
+.coverage
+htmlcov/
