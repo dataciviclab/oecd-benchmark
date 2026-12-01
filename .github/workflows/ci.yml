@@ -30,7 +30,7 @@ jobs:
       # locale e nella pipeline, dove i dati esistono.
       - uses: dataciviclab/.github/actions/python-ci@main
         with:
-          lint_paths: "tests/ scripts/"
+          lint_paths: "tests/ scripts/ dashboard/"
           mypy_paths: ""
           test_dir: "tests"
           pytest_args: "-v --tb=short"

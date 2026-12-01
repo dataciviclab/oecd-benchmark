@@ -18,7 +18,10 @@ st.markdown("Livello di istruzione della popolazione italiana confrontato con re
 # --- Filtri ---
 col1, col2 = st.columns(2)
 with col1:
-    anno = st.slider("Anno", min_value=2000, max_value=2023, value=2022)
+    _anni = load_mart("education", "mart_italia")["anno"]
+    anno = st.slider(
+        "Anno", int(_anni.min()), int(_anni.max()), int(_anni.max())
+    )
 with col2:
     eta = st.selectbox("Fascia d'età", ["Y25T64", "Y25T34"], format_func=lambda x: "25-64 anni" if x == "Y25T64" else "25-34 anni")
 

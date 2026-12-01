@@ -20,43 +20,45 @@ st.markdown("### Indicatori chiave (2022)")
 
 col1, col2, col3, col4 = st.columns(4)
 
+def _ultimo(serie):
+    """Ultimo anno disponibile e valore (o None): niente anni cablati."""
+    if serie is None or serie.empty:
+        return None, None
+    anno = int(serie["anno"].max())
+    return anno, serie.loc[serie["anno"] == anno, "valore"].iloc[0]
+
+
 # Emissioni Roma
 try:
-    df_ghg = load_mart("ghg", "mart_benchmark")
-    roma_2022 = df_ghg[(df_ghg["citta"] == "Roma") & (df_ghg["anno"] == 2022)]["valore"].values
-    roma_val = roma_2022[0] if len(roma_2022) > 0 else 0
-    col1.metric("🏭 Roma", f"{fmt_num(roma_val)} Mt", "Mt CO2e")
+    anno, val = _ultimo(load_mart("ghg", "mart_benchmark").query("citta == 'Roma'"))
+    col1.metric(f"🏭 Roma {anno}", f"{fmt_num(val)} Mt", "Mt CO2e")
 except Exception:
     col1.metric("🏭 Roma", "N/D")
 
 # PIL Milano
 try:
-    df_eco = load_mart("economy", "mart_italia")
-    milano_2022 = df_eco[(df_eco["citta"] == "Milano") & (df_eco["anno"] == 2022) & (df_eco["misura"] == "LAB_PROD")]["valore"].values
-    milano_val = milano_2022[0] if len(milano_2022) > 0 else 0
-    col2.metric("💰 Milano", f"${fmt_num(milano_val)}", "PIL pro capite PPP")
+    anno, val = _ultimo(
+        load_mart("economy", "mart_italia").query("citta == 'Milano' and misura == 'LAB_PROD'")
+    )
+    col2.metric(f"💰 Milano {anno}", f"${fmt_num(val)}", "PIL pro capite PPP")
 except Exception:
     col2.metric("💰 Milano", "N/D")
 
 # Spesa sanitaria
 try:
-    df_health = load_mart("health", "mart_italia")
-    health_2022 = df_health[
-        (df_health["anno"] == 2022) &
-        (df_health["unita"] == "PT_B1GQ") &
-        (df_health["function_code"] == "_T")
-    ]["valore"].values
-    health_val = health_2022[0] if len(health_2022) > 0 else 0
-    col3.metric("🏥 Italia", fmt_pct(health_val), "Spesa sanitaria % PIL")
+    anno, val = _ultimo(
+        load_mart("health", "mart_italia").query("unita == 'PT_B1GQ' and function_code == '_T'")
+    )
+    col3.metric(f"🏥 Italia {anno}", fmt_pct(val), "Spesa sanitaria % PIL")
 except Exception:
     col3.metric("🏥 Italia", "N/D")
 
 # Istruzione
 try:
-    df_edu = load_mart("education", "mart_italia")
-    edu_2022 = df_edu[(df_edu["anno"] == 2022) & (df_edu["eta"] == "Y25T64")]["valore"].values
-    edu_val = edu_2022.mean() if len(edu_2022) > 0 else 0
-    col4.metric("🎓 Italia", fmt_pct(edu_val), "Istruzione terziaria")
+    df_edu = load_mart("education", "mart_italia").query("eta == 'Y25T64'")
+    anno = int(df_edu["anno"].max())
+    val = df_edu.loc[df_edu["anno"] == anno, "valore"].mean()
+    col4.metric(f"🎓 Italia {anno}", fmt_pct(val), "Istruzione terziaria")
 except Exception:
     col4.metric("🎓 Italia", "N/D")
 
