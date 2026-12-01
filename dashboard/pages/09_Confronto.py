@@ -26,7 +26,7 @@ GRAINS = {
     "Regioni (TL2)": ("mart_confronto_regione", "region"),
     "Città (FUA)": ("mart_confronto_citta", "city"),
 }
-PEER_GROUPS = {"core_eu": "Core EU (ITA, DEU, FRA, ESP)", "g7": "G7", "italia": "Solo Italia"}
+PEER_GROUPS = {"core_eu": "Core EU (ITA, DEU, FRA, ESP)", "g7": "G7", "italia": "Italia (paesi)"}
 
 # Misura da mostrare come default quando un indicatore ne ha piu' di una:
 # e' una scelta di visualizzazione, non di dato (il mart tiene tutto).
@@ -157,16 +157,18 @@ sel = sel.copy()
 sel["nome"] = sel["territorio"]
 sel.loc[sel["ref_area"] == "ITA", "nome"] = "Italia"
 
-# Cap delle serie per leggibilita': top per valore piu' recente.
+# Cap delle serie per leggibilita': vale per le geografie reali. Gli aggregati
+# restano sempre, anche quando il loro ultimo anno e' piu' vecchio dei paesi
+# (es. entrate fiscali: paesi al 2022, media OCSE al 2021).
 ultimo = _ultimo_anno(sel)
-top = (
-    sel[sel["anno"] == ultimo]
+paesi_top = (
+    sel[~sel["aggregato"] & (sel["anno"] == ultimo)]
     .groupby("nome", as_index=False)["valore_scalato"]
     .max()
     .nlargest(12, "valore_scalato")["nome"]
     .tolist()
 )
-sel = sel[sel["nome"].isin(top)]
+sel = sel[sel["nome"].isin(paesi_top) | sel["aggregato"]]
 nomi = sorted(sel["nome"].unique())
 base = [
     "#457b9d", "#2a9d8f", "#e9c46a", "#f4a261", "#8d99ae", "#6a4c93",
@@ -204,14 +206,18 @@ chart = (
 )
 st.altair_chart(chart, width="stretch")
 
-# --- Ultimo anno -----------------------------------------------------------
-st.markdown(f"### Ultimo anno disponibile ({ultimo})")
+# --- Ultimo anno disponibile per serie ------------------------------------
+# Non un unico anno per tutti: un aggregato puo' essere piu' vecchio dei paesi.
+st.markdown(f"### Ultimo dato disponibile per serie (al più {ultimo})")
 ultimi = (
-    sel[sel["anno"] == ultimo][["nome", "ref_area", "valore_scalato", "unita", "obs_status"]]
+    sel.sort_values("anno")
+    .groupby("nome", as_index=False)
+    .tail(1)[["nome", "anno", "ref_area", "valore_scalato", "unita", "obs_status"]]
     .sort_values("valore_scalato", ascending=False)
     .rename(
         columns={
             "nome": "Territorio",
+            "anno": "Anno",
             "ref_area": "Codice",
             "valore_scalato": unita,
             "unita": "Unita'",

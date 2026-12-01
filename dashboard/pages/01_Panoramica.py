@@ -11,7 +11,7 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from lab_connectors.formatters import fmt_num, fmt_pct
 
-from sources import load_mart
+from sources import load_mart, query
 
 st.title("🌍 OECD Data Explorer")
 st.markdown("**Benchmark internazionale**: emissioni, PIL, salute, istruzione — dati OCSE per l'Italia.")
@@ -36,12 +36,12 @@ try:
 except Exception:
     col1.metric("🏭 Roma", "N/D")
 
-# PIL Milano
+# Milano: produttività per occupato (misura LAB_PROD), non PIL pro capite.
 try:
     anno, val = _ultimo(
         load_mart("economy", "mart_italia").query("citta == 'Milano' and misura == 'LAB_PROD'")
     )
-    col2.metric(f"💰 Milano {anno}", f"${fmt_num(val)}", "PIL pro capite PPP")
+    col2.metric(f"💰 Milano {anno}", f"${fmt_num(val)}", "Produttività per occupato")
 except Exception:
     col2.metric("💰 Milano", "N/D")
 
@@ -51,14 +51,23 @@ try:
         load_mart("health", "mart_italia").query("unita == 'PT_B1GQ' and function_code == '_T'")
     )
     col3.metric(f"🏥 Italia {anno}", fmt_pct(val), "Spesa sanitaria % PIL")
+    if anno >= 2025:
+        col3.caption("dato provvisorio nella fonte (P)")
 except Exception:
     col3.metric("🏥 Italia", "N/D")
 
-# Istruzione
+# Istruzione: riga nazionale (CTRY) dal clean, non media delle regioni.
 try:
-    df_edu = load_mart("education", "mart_italia").query("eta == 'Y25T64'")
+    df_edu = query(
+        "education",
+        """
+        SELECT anno, valore FROM clean_input
+        WHERE ref_area = 'ITA' AND livello_territoriale = 'CTRY'
+          AND educazione = 'ISCED11_5T8' AND eta = 'Y25T64' AND sesso = '_T'
+        """,
+    )
     anno = int(df_edu["anno"].max())
-    val = df_edu.loc[df_edu["anno"] == anno, "valore"].mean()
+    val = float(df_edu.loc[df_edu["anno"] == anno, "valore"].iloc[0])
     col4.metric(f"🎓 Italia {anno}", fmt_pct(val), "Istruzione terziaria")
 except Exception:
     col4.metric("🎓 Italia", "N/D")

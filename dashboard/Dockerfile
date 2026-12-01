@@ -9,10 +9,18 @@
 #
 # `sources.py` sta in /app e calcola `Path(__file__).parent.parent` = `/`,
 # quindi `/registry/` e `/compose/` devono esistere a quel livello.
+#
+# git serve a pip: lab-connectors arriva da `git+https://…`.
 
 FROM python:3.12-slim
 
 WORKDIR /app
+
+# git e' richiesto da `lab-connectors @ git+https://…` in requirements.txt:
+# l'immagine slim non lo include e senza git il pip install fallisce.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY dashboard/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
