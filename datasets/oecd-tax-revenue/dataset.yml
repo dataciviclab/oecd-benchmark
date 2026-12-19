@@ -6,6 +6,7 @@ dataset:
   source_id: "oecd"
   tags: [fisco, entrate, tasse, oecd]
   category: economia
+  description: "Entrate fiscali in % del PIL per paese (1965-2022, settore S13): composizione per categoria di entrata, settore e misura."
   years: [2026]
   time_coverage:
     start_year: 1965
@@ -36,7 +37,22 @@ clean:
     quote: '"'
     escape: '"'  # CSV OECD: auto-detect sbaglia il dialect (righe perse)
     nullstr: "Not applicable"
-  required_columns: [anno, ref_area, paese, misura, settore, unita, valore, revenue_category, obs_status, unit_mult]
+  required_columns:
+    - anno
+    - ref_area
+    - paese
+    - misura
+    - misura_label
+    - settore
+    - settore_label
+    - revenue_category
+    - revenue_category_label
+    - revenue_specific
+    - unita
+    - unita_label
+    - unit_mult
+    - obs_status
+    - valore
   validate:
     primary_key: [anno, ref_area, misura, settore, revenue_category, revenue_specific, unita, obs_status, unit_mult]
     not_null: [anno, misura]
@@ -52,12 +68,23 @@ mart:
   validate:
     table_rules:
       mart_italia:
+        required_columns: [anno, ref_area, paese, misura, misura_label, settore, unita, valore]
         primary_key: [anno, ref_area, misura, settore, unita]
-        not_null: [anno, misura]
+        not_null:
+          - anno
+          - misura
+          - ref_area
+          - settore
+          - unita
         min_rows: 20
       mart_benchmark:
+        required_columns: [anno, ref_area, paese, misura, valore]
         primary_key: [anno, ref_area, misura]
-        not_null: [anno, paese]
+        not_null:
+          - anno
+          - paese
+          - ref_area
+          - misura
         min_rows: 10
 
 validation:

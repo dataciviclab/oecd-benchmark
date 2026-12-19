@@ -6,6 +6,7 @@ dataset:
   source_id: "oecd"
   tags: [ambiente, emissioni, co2, inquinamento, oecd]
   category: ambiente
+  description: "Emissioni di inquinanti atmosferici per paese e area OECD (1990-2024): tonnellate per inquinante, misura e unità, con aggregazioni della fonte."
   years: [2026]
   time_coverage:
     start_year: 1990
@@ -35,7 +36,17 @@ clean:
     all_varchar: true  # codici SDMX: evita sniffing errato (es. SEX=F → BOOLEAN)
     quote: '"'
     escape: '"'  # CSV OECD: auto-detect sbaglia il dialect (righe perse)
-  required_columns: [anno, ref_area, paese, inquinante, inquinante_label, misura, unita, valore, obs_status, unit_mult]
+  required_columns:
+    - anno
+    - ref_area
+    - paese
+    - inquinante
+    - inquinante_label
+    - misura
+    - unita
+    - unit_mult
+    - obs_status
+    - valore
   validate:
     primary_key: [anno, ref_area, inquinante, misura, unita]
     not_null: [anno, ref_area, inquinante]
@@ -49,8 +60,14 @@ mart:
   validate:
     table_rules:
       mart_emissioni_italia:
+        required_columns: [anno, ref_area, paese, inquinante, inquinante_label, misura, unita, valore]
         primary_key: [anno, ref_area, inquinante, misura, unita]
-        not_null: [anno, ref_area, inquinante]
+        not_null:
+          - anno
+          - ref_area
+          - inquinante
+          - misura
+          - unita
         min_rows: 50
 
 validation:

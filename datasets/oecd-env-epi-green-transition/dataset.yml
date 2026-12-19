@@ -6,6 +6,7 @@ dataset:
   source_id: "oecd"
   tags: [ambiente, transizione-verde, energie-rinnovabili, oecd]
   category: ambiente
+  description: "Indicatori della transizione verde per paese (1990-2024): emissioni, energia, innovazione e ambiente per area OECD e misura."
   years: [2026]
   time_coverage:
     start_year: 1990
@@ -35,7 +36,16 @@ clean:
     all_varchar: true  # codici SDMX: evita sniffing errato (es. SEX=F → BOOLEAN)
     quote: '"'
     escape: '"'  # CSV OECD: auto-detect sbaglia il dialect (righe perse)
-  required_columns: [anno, ref_area, paese, indicatore, indicatore_label, unita, valore, obs_status, unit_mult]
+  required_columns:
+    - anno
+    - ref_area
+    - paese
+    - indicatore
+    - indicatore_label
+    - unita
+    - unit_mult
+    - obs_status
+    - valore
   validate:
     primary_key: [anno, ref_area, indicatore, unita]
     not_null: [anno, ref_area, indicatore]
@@ -49,8 +59,13 @@ mart:
   validate:
     table_rules:
       mart_green_transition_italia:
+        required_columns: [anno, ref_area, paese, indicatore, indicatore_label, unita, valore]
         primary_key: [anno, ref_area, indicatore, unita]
-        not_null: [anno, ref_area, indicatore]
+        not_null:
+          - anno
+          - ref_area
+          - indicatore
+          - unita
         min_rows: 20
 
 validation:

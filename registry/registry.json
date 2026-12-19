@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "oecd-benchmark",
   "source_repo": "dataciviclab/oecd-benchmark",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-19",
   "gcs": {
     "clean": "year",
     "prefix": "oecd-benchmark/"
@@ -11,6 +11,7 @@
     {
       "slug": "oecd_air_emissions",
       "name": "Oecd Air Emissions",
+      "description": "Emissioni di inquinanti atmosferici per paese e area OECD (1990-2024): tonnellate per inquinante, misura e unità, con aggregazioni della fonte.",
       "source_id": "oecd",
       "tags": [
         "ambiente",
@@ -102,7 +103,7 @@
         "internazionale",
         "compose"
       ],
-      "category": "benchmark",
+      "category": "economia",
       "period": {
         "start": 1950,
         "end": 2026
@@ -215,13 +216,14 @@
     {
       "slug": "oecd_education_attainment",
       "name": "Oecd Education Attainment",
+      "description": "Livello di istruzione raggiunto dalla popolazione per regione TL2 e paese (OECD Education at a Glance, 2000-2025): distribuzioni per età, sesso, livello territoriale e misura.",
       "source_id": "oecd",
       "tags": [
         "educazione",
         "istruzione",
         "oecd"
       ],
-      "category": "educazione",
+      "category": "istruzione",
       "period": {
         "start": 2000,
         "end": 2025
@@ -346,6 +348,7 @@
     {
       "slug": "oecd_forest",
       "name": "Oecd Forest",
+      "description": "Risorse forestali per paese (1950-2024): superficie, volume di legname e indicatori correlati per paese e unità.",
       "source_id": "oecd",
       "tags": [
         "ambiente",
@@ -423,6 +426,7 @@
     {
       "slug": "oecd_fua_economy",
       "name": "Oecd Fua Economy",
+      "description": "PIL e valore aggiunto per area funzionale urbana (FUA) in Europa (2000-2023): indicatori economici per città, misura e livello.",
       "source_id": "oecd",
       "tags": [
         "economia",
@@ -511,6 +515,7 @@
     {
       "slug": "oecd_fua_ghg",
       "name": "Oecd Fua Ghg",
+      "description": "Emissioni di gas serra per area funzionale urbana (FUA) nel mondo (1990-2024): CO₂ equivalente per città, inquinante e livello.",
       "source_id": "oecd",
       "tags": [
         "ambiente",
@@ -599,6 +604,7 @@
     {
       "slug": "oecd_green_transition",
       "name": "Oecd Green Transition",
+      "description": "Indicatori della transizione verde per paese (1990-2024): emissioni, energia, innovazione e ambiente per area OECD e misura.",
       "source_id": "oecd",
       "tags": [
         "ambiente",
@@ -676,13 +682,14 @@
     {
       "slug": "oecd_health_expenditure",
       "name": "Oecd Health Expenditure",
+      "description": "Spesa sanitaria per paese (1970-2025, 8 economie OCSE): quota di PIL e USD PPP per funzione, regime di finanziamento, erogatore e misura.",
       "source_id": "oecd",
       "tags": [
         "salute",
         "spesa-sanitaria",
         "oecd"
       ],
-      "category": "salute",
+      "category": "sanita",
       "period": {
         "start": 1970,
         "end": 2025
@@ -837,6 +844,7 @@
     {
       "slug": "oecd_regional_gdp",
       "name": "Oecd Regional Gdp",
+      "description": "PIL e valore aggiunto regionale (TL2/TL3) per paese (1980-2025): valori correnti/reali in USD PPP per attività, prezzi e unità.",
       "source_id": "oecd",
       "tags": [
         "economia",
@@ -1042,6 +1050,7 @@
     {
       "slug": "oecd_tax_revenue",
       "name": "Oecd Tax Revenue",
+      "description": "Entrate fiscali in % del PIL per paese (1965-2022, settore S13): composizione per categoria di entrata, settore e misura.",
       "source_id": "oecd",
       "tags": [
         "fisco",
@@ -1149,6 +1158,7 @@
     {
       "slug": "oecd_taxing_wages",
       "name": "Oecd Taxing Wages",
+      "description": "Cuneo fiscale e salario netto per paese (2000-2025): imposte e contributi sul costo del lavoro per tipo di famiglia, reddito e stato civile.",
       "source_id": "oecd",
       "tags": [
         "fisco",
@@ -1271,6 +1281,7 @@
     {
       "slug": "oecd_unemployment",
       "name": "Oecd Unemployment",
+      "description": "Tasso di disoccupazione per paese (1953-2026): serie mensili per sesso, età, attività e misura; media annuale nei mart.",
       "source_id": "oecd",
       "tags": [
         "lavoro",

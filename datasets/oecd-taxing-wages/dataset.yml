@@ -6,6 +6,7 @@ dataset:
   source_id: "oecd"
   tags: [fisco, cuneo-fiscale, lavoro, oecd]
   category: economia
+  description: "Cuneo fiscale e salario netto per paese (2000-2025): imposte e contributi sul costo del lavoro per tipo di famiglia, reddito e stato civile."
   years: [2026]
   time_coverage:
     start_year: 2000
@@ -36,7 +37,25 @@ clean:
     quote: '"'
     escape: '"'  # CSV OECD: auto-detect sbaglia il dialect (righe perse)
     nullstr: "Not applicable"
-  required_columns: [anno, ref_area, paese, misura, unita, tipo_famiglia, reddito_principale, reddito_secondo, stato_civile, valore, obs_status, unit_mult]
+  required_columns:
+    - anno
+    - ref_area
+    - paese
+    - misura
+    - misura_label
+    - tipo_famiglia
+    - tipo_famiglia_label
+    - reddito_principale
+    - reddito_principale_label
+    - reddito_secondo
+    - reddito_secondo_label
+    - stato_civile
+    - stato_civile_label
+    - unita
+    - unita_label
+    - unit_mult
+    - obs_status
+    - valore
   validate:
     primary_key: [anno, ref_area, misura, unita, tipo_famiglia, reddito_principale, reddito_secondo, stato_civile]
     not_null: [anno, misura]
@@ -52,12 +71,24 @@ mart:
   validate:
     table_rules:
       mart_italia:
+        required_columns: [anno, ref_area, paese, misura, misura_label, tipo_famiglia, unita, valore]
         primary_key: [anno, ref_area, misura, tipo_famiglia, unita]
-        not_null: [anno, misura]
+        not_null:
+          - anno
+          - misura
+          - ref_area
+          - tipo_famiglia
+          - unita
         min_rows: 20
       mart_benchmark:
+        required_columns: [anno, ref_area, paese, misura, misura_label, unita, valore]
         primary_key: [anno, ref_area, misura, unita]
-        not_null: [anno, paese]
+        not_null:
+          - anno
+          - paese
+          - ref_area
+          - misura
+          - unita
         min_rows: 10
 
 validation:

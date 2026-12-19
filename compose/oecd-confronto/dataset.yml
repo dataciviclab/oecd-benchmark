@@ -5,7 +5,7 @@ dataset:
   name: "oecd_confronto"
   source_id: "dataciviclab_composite"
   tags: [oecd, benchmark, confronto, internazionale, compose]
-  category: benchmark
+  category: economia
   description: >
     Superficie di confronto internazionale OECD su tre grain (paese, regione,
     città) con schema unico: un indicatore per riga, tutte le geografie della
@@ -108,71 +108,36 @@ mart:
   validate:
     table_rules:
       mart_confronto_paese:
-        required_columns:
+        required_columns: [anno, ref_area, livello, ref_area_paese, territorio, indicatore, indicatore_label, dettaglio, dettaglio_label, misura, misura_label, unita, unita_label, unit_mult, valore, obs_status, aggregato, fonte_dataset]
+        primary_key: [anno, ref_area, indicatore, dettaglio, misura, unita]
+        not_null:
           - anno
           - ref_area
           - livello
-          - ref_area_paese
-          - territorio
           - indicatore
-          - indicatore_label
-          - dettaglio
-          - dettaglio_label
-          - misura
-          - misura_label
           - unita
-          - unita_label
-          - unit_mult
           - valore
-          - obs_status
-          - aggregato
-          - fonte_dataset
-        primary_key: [anno, ref_area, indicatore, dettaglio, misura, unita]
-        not_null: [anno, ref_area, livello, indicatore, unita, valore]
         min_rows: 1000
       mart_confronto_regione:
-        required_columns:
+        required_columns: [anno, ref_area, livello, ref_area_paese, territorio, indicatore, indicatore_label, dettaglio, dettaglio_label, misura, misura_label, unita, unita_label, unit_mult, valore, obs_status, aggregato, fonte_dataset]
+        primary_key: [anno, ref_area, indicatore, dettaglio, misura, unita]
+        not_null:
           - anno
           - ref_area
           - livello
-          - ref_area_paese
-          - territorio
           - indicatore
-          - indicatore_label
-          - dettaglio
-          - dettaglio_label
-          - misura
-          - misura_label
           - unita
-          - unita_label
-          - unit_mult
           - valore
-          - obs_status
-          - aggregato
-          - fonte_dataset
-        primary_key: [anno, ref_area, indicatore, dettaglio, misura, unita]
-        not_null: [anno, ref_area, livello, indicatore, unita, valore]
+          - misura
         min_rows: 1000
       mart_confronto_citta:
-        required_columns:
+        required_columns: [anno, ref_area, livello, ref_area_paese, territorio, indicatore, indicatore_label, dettaglio, dettaglio_label, misura, misura_label, unita, unita_label, unit_mult, valore, obs_status, aggregato, fonte_dataset]
+        primary_key: [anno, ref_area, indicatore, dettaglio, misura, unita]
+        not_null:
           - anno
           - ref_area
           - livello
-          - ref_area_paese
-          - territorio
           - indicatore
-          - indicatore_label
-          - dettaglio
-          - dettaglio_label
-          - misura
-          - misura_label
           - unita
-          - unita_label
-          - unit_mult
           - valore
-          - obs_status
-          - aggregato
-          - fonte_dataset
-        primary_key: [anno, ref_area, indicatore, dettaglio, misura, unita]
-        not_null: [anno, ref_area, livello, indicatore, unita, valore]
         min_rows: 100

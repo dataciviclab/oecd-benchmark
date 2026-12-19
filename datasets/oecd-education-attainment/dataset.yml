@@ -5,7 +5,8 @@ dataset:
   name: "oecd_education_attainment"
   source_id: "oecd"
   tags: [educazione, istruzione, oecd]
-  category: educazione
+  category: istruzione
+  description: "Livello di istruzione raggiunto dalla popolazione per regione TL2 e paese (OECD Education at a Glance, 2000-2025): distribuzioni per età, sesso, livello territoriale e misura."
   years: [2026]
   time_coverage:
     start_year: 2000
@@ -35,7 +36,27 @@ clean:
     all_varchar: true  # codici SDMX: evita sniffing errato (es. SEX=F → BOOLEAN)
     quote: '"'
     escape: '"'  # CSV OECD: auto-detect sbaglia il dialect (righe perse)
-  required_columns: [anno, ref_area, livello_territoriale, misura, eta, sesso, educazione, unita, operazione_statistica, valore, obs_status, unit_mult]
+  required_columns:
+    - anno
+    - ref_area
+    - paese
+    - livello_territoriale
+    - tipo_territorio
+    - misura
+    - misura_label
+    - eta
+    - eta_label
+    - sesso
+    - sesso_label
+    - educazione
+    - educazione_label
+    - operazione_statistica
+    - operazione_statistica_label
+    - unita
+    - unita_label
+    - unit_mult
+    - obs_status
+    - valore
   validate:
     primary_key: [anno, ref_area, livello_territoriale, tipo_territorio, misura, eta, sesso, educazione, unita, operazione_statistica]
     not_null: [anno, ref_area]
@@ -51,12 +72,32 @@ mart:
   validate:
     table_rules:
       mart_italia:
+        required_columns: [anno, ref_area, paese, livello_territoriale, tipo_territorio, misura, misura_label, eta, eta_label, sesso, sesso_label, educazione, educazione_label, unita, valore]
         primary_key: [anno, ref_area, livello_territoriale, tipo_territorio, misura, eta, sesso, educazione, unita]
-        not_null: [anno, ref_area]
+        not_null:
+          - anno
+          - ref_area
+          - livello_territoriale
+          - tipo_territorio
+          - misura
+          - eta
+          - sesso
+          - educazione
+          - unita
         min_rows: 30
       mart_benchmark:
+        required_columns: [anno, ref_area, paese, livello_territoriale, misura, eta, sesso, educazione, unita, valore]
         primary_key: [anno, ref_area, livello_territoriale, misura, eta, sesso, educazione, unita]
-        not_null: [anno, paese]
+        not_null:
+          - anno
+          - paese
+          - ref_area
+          - livello_territoriale
+          - misura
+          - eta
+          - sesso
+          - educazione
+          - unita
         min_rows: 20
 
 validation:

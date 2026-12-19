@@ -6,6 +6,7 @@ dataset:
   source_id: "oecd"
   tags: [economia, pil, produttivita, citta, fua, oecd]
   category: economia
+  description: "PIL e valore aggiunto per area funzionale urbana (FUA) in Europa (2000-2023): indicatori economici per città, misura e livello."
   years: [2026]
   time_coverage:
     start_year: 2000
@@ -35,7 +36,18 @@ clean:
     all_varchar: true  # codici SDMX: evita sniffing errato (es. SEX=F → BOOLEAN)
     quote: '"'
     escape: '"'  # CSV OECD: auto-detect sbaglia il dialect (righe perse)
-  required_columns: [anno, fua_code, citta, misura, unita, livello, valore, obs_status, unit_mult]
+  required_columns:
+    - anno
+    - fua_code
+    - citta
+    - misura
+    - misura_label
+    - unita
+    - unita_label
+    - livello
+    - unit_mult
+    - obs_status
+    - valore
   validate:
     primary_key: [anno, fua_code, misura, unita, livello]
     not_null: [anno, fua_code]
@@ -51,12 +63,24 @@ mart:
   validate:
     table_rules:
       mart_italia:
+        required_columns: [anno, fua_code, citta, misura, misura_label, unita, valore]
         primary_key: [anno, fua_code, misura, unita]
-        not_null: [anno, fua_code, citta]
+        not_null:
+          - anno
+          - fua_code
+          - citta
+          - misura
+          - unita
         min_rows: 30
       mart_benchmark:
+        required_columns: [anno, fua_code, citta, misura, unita, valore, ranking]
         primary_key: [anno, fua_code, misura, unita]
-        not_null: [anno, citta]
+        not_null:
+          - anno
+          - citta
+          - fua_code
+          - misura
+          - unita
         min_rows: 20
 
 validation:
