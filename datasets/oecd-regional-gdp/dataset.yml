@@ -6,6 +6,7 @@ dataset:
   source_id: "oecd"
   tags: [economia, pil, regionale, oecd]
   category: economia
+  description: "PIL e valore aggiunto regionale (TL2/TL3) per paese (1980-2025): valori correnti/reali in USD PPP per attività, prezzi e unità."
   years: [2026]
   time_coverage:
     start_year: 1980
@@ -35,7 +36,23 @@ clean:
     all_varchar: true  # codici SDMX: evita sniffing errato (es. SEX=F → BOOLEAN)
     quote: '"'
     escape: '"'  # CSV OECD: auto-detect sbaglia il dialect (righe perse)
-  required_columns: [anno, ref_area, livello_territoriale, misura, attivita, prezzi, unita, valore, obs_status, unit_mult]
+  required_columns:
+    - anno
+    - ref_area
+    - paese
+    - livello_territoriale
+    - tipo_territorio
+    - misura
+    - misura_label
+    - attivita
+    - attivita_label
+    - prezzi
+    - prezzi_label
+    - unita
+    - unita_label
+    - unit_mult
+    - obs_status
+    - valore
   validate:
     primary_key: [anno, ref_area, livello_territoriale, tipo_territorio, misura, attivita, prezzi, unita]
     not_null: [anno, ref_area]
@@ -51,12 +68,31 @@ mart:
   validate:
     table_rules:
       mart_italia:
+        required_columns: [anno, ref_area, paese, livello_territoriale, tipo_territorio, misura, misura_label, attivita, attivita_label, prezzi, unita, valore]
         primary_key: [anno, ref_area, livello_territoriale, tipo_territorio, misura, attivita, prezzi, unita]
-        not_null: [anno, ref_area]
+        not_null:
+          - anno
+          - ref_area
+          - livello_territoriale
+          - tipo_territorio
+          - misura
+          - attivita
+          - prezzi
+          - unita
         min_rows: 30
       mart_benchmark:
+        required_columns: [anno, ref_area, paese, livello_territoriale, tipo_territorio, misura, attivita, prezzi, unita, valore, ranking]
         primary_key: [anno, ref_area, livello_territoriale, tipo_territorio, misura, attivita, prezzi, unita]
-        not_null: [anno, paese]
+        not_null:
+          - anno
+          - paese
+          - ref_area
+          - livello_territoriale
+          - tipo_territorio
+          - misura
+          - attivita
+          - prezzi
+          - unita
         min_rows: 20
 
 validation:

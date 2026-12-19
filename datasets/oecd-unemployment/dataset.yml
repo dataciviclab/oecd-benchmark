@@ -6,6 +6,7 @@ dataset:
   source_id: "oecd"
   tags: [lavoro, disoccupazione, oecd]
   category: economia
+  description: "Tasso di disoccupazione per paese (1953-2026): serie mensili per sesso, età, attività e misura; media annuale nei mart."
   years: [2026]
   time_coverage:
     start_year: 1953
@@ -36,7 +37,25 @@ clean:
     quote: '"'
     escape: '"'  # CSV OECD: auto-detect sbaglia il dialect (righe perse)
     nullstr: "Not applicable"
-  required_columns: [anno, mese_str, ref_area, paese, misura, trasformazione, aggiustamento, valore, obs_status, unit_mult]
+  required_columns:
+    - anno
+    - mese_str
+    - ref_area
+    - paese
+    - misura
+    - misura_label
+    - trasformazione
+    - aggiustamento
+    - sesso
+    - sesso_label
+    - eta
+    - eta_label
+    - attivita
+    - unita
+    - unita_label
+    - unit_mult
+    - obs_status
+    - valore
   validate:
     primary_key: [anno, mese_str, ref_area, misura, trasformazione, aggiustamento, sesso, eta, attivita, unita]
     not_null: [anno, ref_area]
@@ -52,12 +71,22 @@ mart:
   validate:
     table_rules:
       mart_italia:
+        required_columns: [anno, ref_area, paese, sesso, eta, unita, media_annuale]
         primary_key: [anno, ref_area, sesso, eta, unita]
-        not_null: [anno, ref_area]
+        not_null:
+          - anno
+          - ref_area
+          - sesso
+          - eta
+          - unita
         min_rows: 10
       mart_benchmark:
+        required_columns: [anno, ref_area, paese, media_annuale]
         primary_key: [anno, ref_area]
-        not_null: [anno, paese]
+        not_null:
+          - anno
+          - paese
+          - ref_area
         min_rows: 10
 
 validation:

@@ -5,7 +5,8 @@ dataset:
   name: "oecd_health_expenditure"
   source_id: "oecd"
   tags: [salute, spesa-sanitaria, oecd]
-  category: salute
+  category: sanita
+  description: "Spesa sanitaria per paese (1970-2025, 8 economie OCSE): quota di PIL e USD PPP per funzione, regime di finanziamento, erogatore e misura."
   years: [2026]
   time_coverage:
     start_year: 1970
@@ -36,7 +37,33 @@ clean:
     all_varchar: true  # codici SDMX: evita sniffing errato (es. SEX=F → BOOLEAN)
     quote: '"'
     escape: '"'  # il CSV OECD usa virgolette; l'auto-detect sbaglia il dialect
-  required_columns: [anno, ref_area, paese, misura, unita, financing_scheme, function_code, mode_provision, price_base, valore, obs_status, unit_mult]
+  required_columns:
+    - anno
+    - ref_area
+    - paese
+    - misura
+    - misura_label
+    - unita
+    - unita_label
+    - financing_scheme
+    - financing_scheme_label
+    - financing_scheme_rev
+    - financing_scheme_rev_label
+    - function_code
+    - function_label
+    - mode_provision
+    - mode_provision_label
+    - provider
+    - provider_label
+    - factor_provision
+    - factor_provision_label
+    - asset_type
+    - asset_type_label
+    - price_base
+    - price_base_label
+    - unit_mult
+    - obs_status
+    - valore
   validate:
     primary_key: [anno, ref_area, misura, unita, financing_scheme, financing_scheme_rev, function_code, mode_provision, provider, factor_provision, asset_type, price_base]
     not_null: [anno, misura]
@@ -52,12 +79,26 @@ mart:
   validate:
     table_rules:
       mart_italia:
+        required_columns: [anno, ref_area, paese, misura, misura_label, unita, financing_scheme, financing_scheme_label, function_code, function_label, provider, valore]
         primary_key: [anno, ref_area, misura, unita, financing_scheme, function_code, provider]
-        not_null: [anno, misura]
+        not_null:
+          - anno
+          - misura
+          - ref_area
+          - unita
+          - financing_scheme
+          - function_code
+          - provider
         min_rows: 30
       mart_benchmark:
+        required_columns: [anno, ref_area, paese, misura, misura_label, unita, valore]
         primary_key: [anno, ref_area, misura, unita]
-        not_null: [anno, paese]
+        not_null:
+          - anno
+          - paese
+          - ref_area
+          - misura
+          - unita
         min_rows: 20
 
 validation:
