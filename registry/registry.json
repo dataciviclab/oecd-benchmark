@@ -86,7 +86,7 @@
         "oecd_air_emissions__mart_emissioni_italia"
       ],
       "last_run": {
-        "at": "2026-12-02T00:48:45.988110+00:00",
+        "at": "2026-12-19T13:26:35.636515+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -208,7 +208,7 @@
         "oecd_confronto__mart_confronto_citta"
       ],
       "last_run": {
-        "at": "2026-12-02T01:32:42.008610+00:00",
+        "at": "2026-12-19T13:35:59.366878+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -340,7 +340,7 @@
         "oecd_education_attainment__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-12-02T00:47:31.810456+00:00",
+        "at": "2026-12-19T13:25:11.362898+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -418,7 +418,7 @@
         "oecd_forest__mart_forest_italia"
       ],
       "last_run": {
-        "at": "2026-12-02T00:48:55.750651+00:00",
+        "at": "2026-12-19T13:26:45.747319+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -507,7 +507,7 @@
         "oecd_fua_economy__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-12-02T00:49:03.454680+00:00",
+        "at": "2026-12-19T13:26:50.674225+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -596,7 +596,7 @@
         "oecd_fua_ghg__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-12-02T00:49:21.646576+00:00",
+        "at": "2026-12-19T13:26:55.975832+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -674,7 +674,7 @@
         "oecd_green_transition__mart_green_transition_italia"
       ],
       "last_run": {
-        "at": "2026-12-02T00:48:59.360994+00:00",
+        "at": "2026-12-19T13:26:47.582416+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -836,7 +836,7 @@
         "oecd_health_expenditure__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-12-02T00:58:28.644055+00:00",
+        "at": "2026-12-19T13:28:02.657795+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -949,7 +949,7 @@
         "oecd_regional_gdp__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-12-02T01:14:10.685595+00:00",
+        "at": "2026-12-19T13:31:54.686803+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -974,7 +974,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 4669
+        "2026": 4675
       },
       "columns": [
         {
@@ -1042,7 +1042,7 @@
         "oecd_share_prices__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-12-02T01:14:47.887769+00:00",
+        "at": "2026-12-19T13:32:39.494691+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1150,7 +1150,7 @@
         "oecd_tax_revenue__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-12-02T01:14:52.741505+00:00",
+        "at": "2026-12-19T13:32:41.558455+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1273,7 +1273,7 @@
         "oecd_taxing_wages__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-12-02T01:32:21.623065+00:00",
+        "at": "2026-12-19T13:35:23.552313+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
@@ -1294,7 +1294,7 @@
         "end": 2026
       },
       "partitions": {
-        "2026": 323721
+        "2026": 324403
       },
       "columns": [
         {
@@ -1395,7 +1395,7 @@
         "oecd_unemployment__mart_benchmark"
       ],
       "last_run": {
-        "at": "2026-12-02T01:32:27.859785+00:00",
+        "at": "2026-12-19T13:35:30.101484+00:00",
         "year": 2026,
         "status": "SUCCESS"
       }
