@@ -18,7 +18,7 @@ SELECT
 FROM clean_input
 WHERE livello_territoriale = 'TL2'
   AND educazione = 'ISCED11_5T8'
-  AND eta = 'Y25T64'
+  AND eta IN ('Y25T64', 'Y25T34')
   AND sesso = '_T'
   AND operazione_statistica = 'MEAN'
 ORDER BY anno, ref_area

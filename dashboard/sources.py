@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pandas as pd
 import streamlit as st
-from lab_connectors.duckdb.queries import load_mart_table, query_clean
+from lab_connectors.duckdb.queries import load_mart_table
 from lab_connectors.registry import load_registry
 
 _REPO = Path(__file__).parent.parent
@@ -38,11 +38,6 @@ def _slug(alias: str) -> str:
 @st.cache_data(ttl=300, show_spinner=False)
 def load_mart(slug: str, table: str, year: int = 2026) -> pd.DataFrame:
     return load_mart_table(_slug(slug), table, year, prefix=PREFIX)
-
-
-@st.cache_data(ttl=300, show_spinner=False)
-def query(slug: str, sql: str, years: list[int] | None = None) -> pd.DataFrame:
-    return query_clean(_slug(slug), sql, years or [2026], prefix=PREFIX)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
