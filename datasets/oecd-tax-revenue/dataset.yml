@@ -50,6 +50,7 @@ clean:
     - revenue_specific
     - unita
     - unita_label
+    - valuta
     - unit_mult
     - obs_status
     - valore

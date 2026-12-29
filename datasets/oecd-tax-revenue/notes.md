@@ -6,7 +6,7 @@
 
 ## Struttura
 
-- Clean: 1554945 righe, 15 colonne (`anno`, `ref_area`, `paese`, `misura`, `misura_label`, `settore`, `settore_label`, `revenue_category`, `revenue_category_label`, `revenue_specific`, `unita`, `unita_label`, `unit_mult`, `obs_status`, `valore`).
+- Clean: 1554945 righe, 16 colonne (`anno`, `ref_area`, `paese`, `misura`, `misura_label`, `settore`, `settore_label`, `revenue_category`, `revenue_category_label`, `revenue_specific`, `unita`, `unita_label`, `valuta`, `unit_mult`, `obs_status`, `valore`).
 - Mart: `mart_italia` (61 righe, 8 colonne), `mart_benchmark` (2128 righe, 5 colonne).
 
 ## Grano e chiave
@@ -22,4 +22,4 @@
 ## Cautele
 
 - Copertura 1955-2025 su 41 aree OCSE; valori in % del PIL (settore S13), non in miliardi di euro: non sommare tra categorie di entrata senza filtrare. Il totale è `revenue_category='_T'` (v2.0; in v1.0 era `T_SPLIT`).
-- Il clean conserva settore (`settore`), categoria (`revenue_category`), voce specifica (`revenue_specific`) e stato di osservazione; `mart_italia` e `mart_benchmark` filtrano le viste di confronto.
+- Il clean conserva settore (`settore`), categoria (`revenue_category`), voce specifica (`revenue_specific`), valuta (`valuta`) e stato di osservazione; `mart_italia` e `mart_benchmark` filtrano le viste di confronto. Per l'unità usata dai mart (`PT_B1GQ`) `valuta` è sempre `_Z`; le valute nazionali compaiono solo nelle unità monetarie (es. `XDC`/`USD`).

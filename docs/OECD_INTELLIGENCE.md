@@ -5,7 +5,7 @@ Il Lab ha forte copertura su dati italiani (ISTAT, Eurostat, ANAC, ecc.) ma manc
 
 ## Stato attuale (aggiornato 2026-12-29)
 
-> **2026-12-29**: `oecd-tax-revenue` portato a `DSD_REV_COMP_OECD@DF_RSOECD` **2.0** (1955–2025); il totale è `revenue_category='_T'` (in v1.0 era `T_SPLIT`); il raw v2 aggiunge `CURRENCY` (non mappato nel clean). Le altre 11 flow sono allineate all'ultima versione live.
+> **2026-12-29**: `oecd-tax-revenue` portato a `DSD_REV_COMP_OECD@DF_RSOECD` **2.0** (1955–2025); il totale è `revenue_category='_T'` (in v1.0 era `T_SPLIT`); il raw v2 aggiunge `CURRENCY`, mappato nel clean come `valuta` (non usato dai mart attuali: per `PT_B1GQ` è sempre `_Z`). Le altre 11 flow sono allineate all'ultima versione live.
 
 ### Dataset implementati — Fase 1 (ENV.EPI)
 | Dataset | Flow |Dims | Stato |
