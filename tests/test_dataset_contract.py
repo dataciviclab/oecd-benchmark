@@ -214,5 +214,6 @@ class TestDashboardMartFilters:
     def test_mart_settori_media_le_fua_italiane(self):
         sql = (DATASETS_DIR / "oecd-fua-environment-ghg" / "sql" / "mart_settori.sql").read_text()
         assert "AVG(valore)" in sql
-        assert "fua_code LIKE 'IT%'" in sql
+        assert "fua_code LIKE 'IT%F'" in sql
+        assert "livello = 'FUA'" in sql
         assert "pollutante <> 'GHG_TOTAL'" in sql

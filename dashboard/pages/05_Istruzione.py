@@ -107,30 +107,44 @@ except Exception as e:
 st.markdown("---")
 st.markdown("### Confronto con regioni OCSE selezionate")
 
+REGIONI_CONFRONTO = {
+    "US11": "District of Columbia (US)",
+    "UKI": "Greater London (UK)",
+    "SE11": "Stockholm (SE)",
+    "KR01": "Capital Region (KR)",
+    "CA35": "Ontario (CA)",
+    "US25": "Massachusetts (US)",
+}
+
 selected_regions = st.multiselect(
     "Seleziona regioni da confrontare",
-    options=["District of Columbia", "Greater London", "Stockholm", "Capital Region (KR)", "Ontario", "Massachusetts"],
-    default=["Greater London", "Stockholm", "Ontario"]
+    options=list(REGIONI_CONFRONTO),
+    default=["UKI", "SE11", "CA35"],
+    format_func=REGIONI_CONFRONTO.get,
 )
 
 if selected_regions:
     try:
-        paesi = selected_regions + ["Lazio", "Lombardy"]
+        paesi = selected_regions + ["ITI4", "ITC4"]
         df_bench = load_mart("education", "mart_benchmark")
         ocse = df_bench[
             (df_bench["anno"] == anno)
             & (df_bench["eta"] == eta)
             & (df_bench["sesso"] == "_T")
-            & (df_bench["paese"].isin(paesi))
-        ][["paese", "valore"]].copy()
-
-        ocse["gruppo"] = ocse["paese"].apply(lambda x: "Italia" if x in ["Lazio", "Lombardy"] else "OCSE")
+            & (df_bench["ref_area"].isin(paesi))
+        ][["ref_area", "paese", "valore"]].copy()
+        ocse["gruppo"] = ocse["ref_area"].apply(
+            lambda x: "Italia" if x in ["ITI4", "ITC4"] else "OCSE"
+        )
+        ocse["etichetta"] = (
+            ocse["paese"].fillna(ocse["ref_area"]) + " (" + ocse["ref_area"] + ")"
+        )
 
         chart3 = alt.Chart(ocse).mark_bar().encode(
             x=alt.X("valore:Q", title="% terziaria"),
-            y=alt.Y("paese:N", title="Regione", sort="-x"),
+            y=alt.Y("etichetta:N", title="Regione", sort="-x"),
             color=alt.Color("gruppo:N", title="Gruppo", scale=alt.Scale(domain=["Italia", "OCSE"], range=["#e63946", "#457b9d"])),
-            tooltip=["paese", "valore"]
+            tooltip=["etichetta", "valore"]
         ).properties(height=250)
 
         st.altair_chart(chart3, width="stretch")

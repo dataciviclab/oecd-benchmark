@@ -10,7 +10,8 @@ SELECT
     unita,
     AVG(valore) AS valore
 FROM clean_input
-WHERE fua_code LIKE 'IT%'
+WHERE fua_code LIKE 'IT%F'
+  AND livello = 'FUA'
   AND unita = 'T_CO2E'
   AND pollutante <> 'GHG_TOTAL'
 GROUP BY anno, pollutante, pollutante_label, unita
