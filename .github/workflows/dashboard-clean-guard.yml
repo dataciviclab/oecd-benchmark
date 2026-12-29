@@ -1,0 +1,11 @@
+name: Dashboard CLEAN guard
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  clean-guard:
+    uses: dataciviclab/.github/.github/workflows/dashboard-clean-guard-reusable.yml@main

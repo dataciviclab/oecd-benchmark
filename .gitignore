@@ -49,4 +49,5 @@ Thumbs.db
 .coverage
 htmlcov/
 batch.txt
+.tmp/
 out/so/
