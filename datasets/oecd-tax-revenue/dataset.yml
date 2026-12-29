@@ -55,7 +55,7 @@ clean:
     - obs_status
     - valore
   validate:
-    primary_key: [anno, ref_area, misura, settore, revenue_category, revenue_specific, unita, obs_status, unit_mult]
+    primary_key: [anno, ref_area, misura, settore, revenue_category, revenue_specific, unita, valuta, obs_status, unit_mult]
     not_null: [anno, misura]
     min_rows: 50
 

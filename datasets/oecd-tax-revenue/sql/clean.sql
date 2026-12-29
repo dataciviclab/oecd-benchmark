@@ -1,7 +1,7 @@
 -- clean.sql: OECD Tax Revenue — Comparative
 --
 -- raw_input: OECD csvfilewithlabels
--- 7 dimensions: REF_AREA, MEASURE, SECTOR, STANDARD_REVENUE, CTRY_SPECIFIC_REVENUE, UNIT_MEASURE, FREQ
+-- 8 dimensioni: REF_AREA, MEASURE, SECTOR, STANDARD_REVENUE, CTRY_SPECIFIC_REVENUE, UNIT_MEASURE, FREQ, CURRENCY (mappata come valuta)
 
 SELECT
     cast_int(TIME_PERIOD) AS anno,

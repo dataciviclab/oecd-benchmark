@@ -11,7 +11,7 @@
 
 ## Grano e chiave
 
-- Clean: chiave `[anno, ref_area, misura, settore, revenue_category, revenue_specific, unita, obs_status, unit_mult]` unica; `not_null`: `[anno, misura]`; `min_rows`: 50.
+- Clean: chiave `[anno, ref_area, misura, settore, revenue_category, revenue_specific, unita, valuta, obs_status, unit_mult]` unica; `not_null`: `[anno, misura]`; `min_rows`: 50.
   - `mart_italia`: chiave `[anno, ref_area, misura, settore, unita]`, `not_null`: `[anno, misura, ref_area, settore, unita]`, `min_rows`: 20.
   - `mart_benchmark`: chiave `[anno, ref_area, misura]`, `not_null`: `[anno, paese, ref_area, misura]`, `min_rows`: 10.
 

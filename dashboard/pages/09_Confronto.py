@@ -159,7 +159,7 @@ sel.loc[sel["ref_area"] == "ITA", "nome"] = "Italia"
 
 # Cap delle serie per leggibilita': vale per le geografie reali. Gli aggregati
 # restano sempre, anche quando il loro ultimo anno e' piu' vecchio dei paesi
-# (es. entrate fiscali: paesi al 2022, media OCSE al 2021).
+# (es. un aggregato fonte puo' fermarsi a un anno precedente).
 ultimo = _ultimo_anno(sel)
 paesi_top = (
     sel[~sel["aggregato"] & (sel["anno"] == ultimo)]
