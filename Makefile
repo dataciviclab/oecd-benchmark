@@ -68,12 +68,13 @@ run: generate-fua-lookup $(DATASET_BATCH)
 
 # Batch selettivo locale. La pipeline CI usa `run-all`: il compose legge i clean
 # di tutti i fratelli, quindi un batch parziale non lo alimenta.
-run-batch: generate-fua-lookup
-	@if [ -s batch.txt ]; then \
-		$(TOOLKIT) run --batch batch.txt --step $(STEP); \
-	else \
-		echo "Nessun dataset da processare"; \
+run-batch:
+	@test -s batch.txt || { echo "❌ batch.txt vuoto — genera con: make batch-all"; exit 1; }
+	@if [ ! -f datasets/support/fua_lookup.csv ]; then \
+		echo "Generating FUA lookup from OECD API..."; \
+		$(PYTHON) scripts/generate_fua_lookup.py; \
 	fi
+	@$(TOOLKIT) run --batch batch.txt --step $(STEP)
 
 batch-all:
 	@find datasets -name dataset.yml 2>/dev/null | sort > batch.txt
