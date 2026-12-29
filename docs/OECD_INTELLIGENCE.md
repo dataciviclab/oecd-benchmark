@@ -1,9 +1,11 @@
 # OECD Intelligence — Piano di implementazione
 
 ## Contesto
-Il Lab ha forte copertura su dati italiani (ISTAT, Eurostat, ANAC, ecc.) ma manca di benchmark internazionali. L'API OECD (sdmx.oecd.org) fornisce 1.548 dataflows con dati comparativi su economia, ambiente, salute, istruzione, governance.
+Il Lab ha forte copertura su dati italiani (ISTAT, Eurostat, ANAC, ecc.) ma manca di benchmark internazionali. L'API OECD (sdmx.oecd.org) fornisce 1.576 dataflows (live al 2026-12-29; erano 1.548 al 2026-11-05) con dati comparativi su economia, ambiente, salute, istruzione, governance.
 
-## Stato attuale (aggiornato 2026-11-05)
+## Stato attuale (aggiornato 2026-12-29)
+
+> **2026-12-29**: `oecd-tax-revenue` portato a `DSD_REV_COMP_OECD@DF_RSOECD` **2.0** (1955–2025); il totale è `revenue_category='_T'` (in v1.0 era `T_SPLIT`); il raw v2 aggiunge `CURRENCY`, mappato nel clean come `valuta` (non usato dai mart attuali: per `PT_B1GQ` è sempre `_Z`). Le altre 11 flow sono allineate all'ultima versione live.
 
 ### Dataset implementati — Fase 1 (ENV.EPI)
 | Dataset | Flow |Dims | Stato |
@@ -54,7 +56,7 @@ Rate limit: ~10-15 req rapide prima di 429 (consigliare 5-10s pause)
 ## Lesson learned — Fase 2
 
 ### 1. CSV problematici OECD
-- **Righe con virgola nei nomi città**: `ignore_errors: true` + `nullstr: "Not applicable"` nel read config
+- **Righe con virgola nei nomi città**: `all_varchar: true` + `quote`/`escape` espliciti (le config attuali non usano `ignore_errors`); `nullstr: "Not applicable"` dove la fonte lo usa
 - **TIME_PERIOD con "Not applicable"**: forzare `nullstr` nel read per gestire valori non-anno
 - **31 colonne invece di 30**: causato da virgola non quotata nel nome città (es. "Puerto de Santa María, El")
 

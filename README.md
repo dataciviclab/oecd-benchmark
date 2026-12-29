@@ -17,7 +17,7 @@ Questi dati rispondono a domande concrete: quanto inquina Roma rispetto a Londra
 | Spesa Sanitaria | 2.466.028 | 1970–2025 | 8 paesi OCSE (G7 + Spagna) | % PIL, USD PPP | Nazionale |
 | Istruzione | 328.485 | 2000–2025 | Mondo (952 regioni) | % | Regioni |
 | Disoccupazione | 323.721 | 1953–2026 | OCSE (43 aree) | % | Nazionale |
-| Entrate Fiscali | 1.496.211 | 1965–2022 | OCSE (39 aree) | % PIL | Nazionale |
+| Entrate Fiscali | 1.554.945 | 1955–2025 | OCSE (41 aree) | % PIL | Nazionale |
 | Cuneo Fiscale | 123.968 | 2000–2025 | OCSE (40 aree) | % | Nazionale |
 | Prezzi Azionari | 4.669 | 1955–2026 | Italia + 5 benchmark | Indice 2015=100 | Nazionale |
 
@@ -25,7 +25,7 @@ Questi dati rispondono a domande concrete: quanto inquina Roma rispetto a Londra
 
 > **Nota copertura**: `oecd_air_emissions`, `oecd_forest` e `oecd_green_transition` erano limitati all'Italia da un filtro `REF_AREA=ITA` nel fetch. Il filtro è stato rimosso: ora coprono tutti i paesi della fonte. I mart `*_italia` restano ancorati all'Italia.
 
-> **Nota unità**: Entrate fiscali sono espresse come **% del PIL** (T_SPLIT, settore S13). Non più miliardi EUR — il cambio rende il confronto internazionale diretto.
+> **Nota unità**: Entrate fiscali sono espresse come **% del PIL** (`revenue_category=_T`, settore S13; in v1.0 il codice totale era `T_SPLIT`). Non più miliardi EUR — il cambio rende il confronto internazionale diretto.
 
 **Fonte**: [OECD Data Explorer](https://data-explorer.oecd.org/) — SDMX API pubblica, nessuna chiave richiesta.
 

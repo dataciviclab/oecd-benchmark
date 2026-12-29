@@ -73,9 +73,9 @@ europeo la "maglia nera" non regge più. Gli aggregati G7/OCSE sono stime.
 
 ## 4. Entrate fiscali: sopra la Germania
 
-% del PIL (2022): Francia 46,1 · **Italia 42,9** · Germania 39,3 · Spagna 37,5 ·
-Regno Unito 35,3 · USA 27,7. L'aggregato `OECD_REP` è fermo al 2021 (34,8): i
-paesi hanno un anno in più della media.
+% del PIL (2022, fonte OECD v2.0): Francia 45,9 · **Italia 42,0** · Germania 38,6 · Spagna 36,8 ·
+Regno Unito 34,4 · USA 28,0. L'aggregato `OECD_REP` è 33,9 nel 2022. I valori
+2022 sono stati rivisti rispetto alla v1.0 del dataflow (`T_SPLIT` → `_T`).
 
 ## 5. Ambiente e innovazione
 

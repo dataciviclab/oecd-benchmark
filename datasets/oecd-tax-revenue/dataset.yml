@@ -6,11 +6,11 @@ dataset:
   source_id: "oecd"
   tags: [fisco, entrate, tasse, oecd]
   category: economia
-  description: "Entrate fiscali in % del PIL per paese (1965-2022, settore S13): composizione per categoria di entrata, settore e misura."
+  description: "Entrate fiscali in % del PIL per paese (1955-2025, settore S13): composizione per categoria di entrata, settore e misura."
   years: [2026]
   time_coverage:
-    start_year: 1965
-    end_year: 2022
+    start_year: 1955
+    end_year: 2025
 
 raw:
   output_policy: overwrite
@@ -20,7 +20,7 @@ raw:
       args:
         agency: "OECD.CTP.TPS"
         flow: "DSD_REV_COMP_OECD@DF_RSOECD"
-        version: "1.0"
+        version: "2.0"
         filters:
           FREQ: "A"
       primary: true
@@ -50,11 +50,12 @@ clean:
     - revenue_specific
     - unita
     - unita_label
+    - valuta
     - unit_mult
     - obs_status
     - valore
   validate:
-    primary_key: [anno, ref_area, misura, settore, revenue_category, revenue_specific, unita, obs_status, unit_mult]
+    primary_key: [anno, ref_area, misura, settore, revenue_category, revenue_specific, unita, valuta, obs_status, unit_mult]
     not_null: [anno, misura]
     min_rows: 50
 
