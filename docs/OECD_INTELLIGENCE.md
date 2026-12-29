@@ -18,11 +18,11 @@ Il Lab ha forte copertura su dati italiani (ISTAT, Eurostat, ANAC, ecc.) ma manc
 ### Dataset implementati — Fase 2 (CFE.EDS + benchmark)
 | Dataset | Flow |Dims | Stato |
 |---|---|---|---|
-| `oecd-fua-environment-ghg` | `DSD_FUA_ENV@DF_GHG,1.5` | 8 | ✅ 1.6M clean, 2.8K mart_italia, 41K mart_benchmark |
+| `oecd-fua-environment-ghg` | `DSD_FUA_ENV@DF_GHG,1.5` | 8 | ✅ 1.6M clean, 2.8K mart_italia, 41K mart_benchmark, 280 mart_settori |
 | `oecd-fua-economy` | `DSD_FUA_ECO@DF_ECONOMY,1.1` | 5 | ✅ 57K clean, 2.3K mart_italia, 660 mart_benchmark |
 | `oecd-health-expenditure` | `DSD_SHA@DF_SHA,1.1` | 12 | ✅ 71K clean, 2.7K mart_italia, 290 mart_benchmark |
 | `oecd-regional-gdp` | `DSD_REG_ECO@DF_GDP,2.4` | 8 | ✅ 966K clean, 7.4K mart_italia, 209K mart_benchmark |
-| `oecd-education-attainment` | `DSD_REG_EDU@DF_ATTAIN,2.5` | 10 | ✅ 328K clean, 3.2K mart_italia, 9.4K mart_benchmark |
+| `oecd-education-attainment` | `DSD_REG_EDU@DF_ATTAIN,2.5` | 10 | ✅ 328K clean, 3.2K mart_italia, 18.7K mart_benchmark, 52 mart_nazionale |
 
 ### Dataset esplorati ma non funzionanti
 | Dataset | Flow | Motivo |
