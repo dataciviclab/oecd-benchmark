@@ -124,17 +124,10 @@ st.markdown("---")
 st.markdown("### Emissioni per settore (Italia, media FUA)")
 
 try:
-    from sources import query as _query
-    sector = _query("ghg", """
-        SELECT pollutante_label, AVG(valore) as valore
-        FROM clean_input
-        WHERE fua_code LIKE 'IT%'
-          AND anno = 2022
-          AND unita = 'T_CO2E'
-          AND pollutante != 'GHG_TOTAL'
-        GROUP BY pollutante_label
-        ORDER BY valore
-    """)
+    sector = load_mart("ghg", "mart_settori")
+    sector = sector[
+        (sector["anno"] == 2022) & (sector["unita"] == "T_CO2E")
+    ][["pollutante_label", "valore"]].sort_values("valore")
 
     chart4 = alt.Chart(sector).mark_bar().encode(
         x=alt.X("valore:Q", title="Media Mt CO2e"),

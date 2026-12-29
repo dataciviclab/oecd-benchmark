@@ -60,7 +60,9 @@ mart:
       sql: "sql/mart_italia.sql"
     - name: "mart_benchmark"
       sql: "sql/mart_benchmark.sql"
-  required_tables: ["mart_italia", "mart_benchmark"]
+    - name: "mart_settori"
+      sql: "sql/mart_settori.sql"
+  required_tables: ["mart_italia", "mart_benchmark", "mart_settori"]
   validate:
     table_rules:
       mart_italia:
@@ -83,6 +85,14 @@ mart:
           - pollutante
           - unita
         min_rows: 30
+      mart_settori:
+        required_columns: [anno, pollutante, pollutante_label, unita, valore]
+        primary_key: [anno, pollutante, unita]
+        not_null:
+          - anno
+          - pollutante
+          - unita
+        min_rows: 10
 
 validation:
   fail_on_error: true

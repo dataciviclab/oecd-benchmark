@@ -196,3 +196,23 @@ class TestTaxRevenueSemanticFilters:
         src = data["raw"]["sources"][0]["args"]
         assert src["flow"] == "DSD_REV_COMP_OECD@DF_RSOECD"
         assert src["version"] == "2.0"
+
+
+@pytest.mark.contract
+class TestDashboardMartFilters:
+    """I mart letti dalle pagine dashboard devono esporre i filtri della pagina."""
+
+    def test_mart_nazionale_e_italia_ctry(self):
+        sql = (DATASETS_DIR / "oecd-education-attainment" / "sql" / "mart_nazionale.sql").read_text()
+        assert "ref_area = 'ITA'" in sql
+        assert "livello_territoriale = 'CTRY'" in sql
+
+    def test_education_benchmark_copre_eta_dashboard(self):
+        sql = (DATASETS_DIR / "oecd-education-attainment" / "sql" / "mart_benchmark.sql").read_text()
+        assert "Y25T64" in sql and "Y25T34" in sql
+
+    def test_mart_settori_media_le_fua_italiane(self):
+        sql = (DATASETS_DIR / "oecd-fua-environment-ghg" / "sql" / "mart_settori.sql").read_text()
+        assert "AVG(valore)" in sql
+        assert "fua_code LIKE 'IT%'" in sql
+        assert "pollutante <> 'GHG_TOTAL'" in sql

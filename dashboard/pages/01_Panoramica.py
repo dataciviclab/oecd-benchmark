@@ -11,7 +11,7 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from lab_connectors.formatters import fmt_num, fmt_pct
 
-from sources import load_mart, query
+from sources import load_mart
 
 st.title("🌍 OECD Data Explorer")
 st.markdown("**Benchmark internazionale**: emissioni, PIL, salute, istruzione — dati OCSE per l'Italia.")
@@ -56,18 +56,13 @@ try:
 except Exception:
     col3.metric("🏥 Italia", "N/D")
 
-# Istruzione: riga nazionale (CTRY) dal clean, non media delle regioni.
+# Istruzione: riga nazionale (CTRY) dal mart dedicato, non media delle regioni.
 try:
-    df_edu = query(
-        "education",
-        """
-        SELECT anno, valore FROM clean_input
-        WHERE ref_area = 'ITA' AND livello_territoriale = 'CTRY'
-          AND educazione = 'ISCED11_5T8' AND eta = 'Y25T64' AND sesso = '_T'
-        """,
-    )
-    anno = int(df_edu["anno"].max())
-    val = float(df_edu.loc[df_edu["anno"] == anno, "valore"].iloc[0])
+    df_edu = load_mart("education", "mart_nazionale")
+    df_edu = df_edu[(df_edu["eta"] == "Y25T64") & (df_edu["sesso"] == "_T")]
+    anno, val = _ultimo(df_edu)
+    if anno is None:
+        raise ValueError("nessun dato nazionale")
     col4.metric(f"🎓 Italia {anno}", fmt_pct(val), "Istruzione terziaria")
 except Exception:
     col4.metric("🎓 Italia", "N/D")

@@ -68,7 +68,9 @@ mart:
       sql: "sql/mart_italia.sql"
     - name: "mart_benchmark"
       sql: "sql/mart_benchmark.sql"
-  required_tables: ["mart_italia", "mart_benchmark"]
+    - name: "mart_nazionale"
+      sql: "sql/mart_nazionale.sql"
+  required_tables: ["mart_italia", "mart_benchmark", "mart_nazionale"]
   validate:
     table_rules:
       mart_italia:
@@ -99,6 +101,20 @@ mart:
           - educazione
           - unita
         min_rows: 20
+      mart_nazionale:
+        required_columns: [anno, ref_area, paese, livello_territoriale, tipo_territorio, misura, misura_label, eta, eta_label, sesso, sesso_label, educazione, educazione_label, unita, valore]
+        primary_key: [anno, ref_area, livello_territoriale, tipo_territorio, misura, eta, sesso, educazione, unita]
+        not_null:
+          - anno
+          - ref_area
+          - livello_territoriale
+          - tipo_territorio
+          - misura
+          - eta
+          - sesso
+          - educazione
+          - unita
+        min_rows: 10
 
 validation:
   fail_on_error: true

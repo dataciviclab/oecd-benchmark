@@ -115,17 +115,14 @@ selected_regions = st.multiselect(
 
 if selected_regions:
     try:
-        # Query diretta sui dati clean per regioni OCSE
-        from sources import query as _query
-        regions_str = ", ".join([f"'{r}'" for r in selected_regions + ["Lazio", "Lombardy"]])
-        ocse = _query("education", f"""
-            SELECT paese, valore
-            FROM clean_input
-            WHERE anno = {anno}
-              AND eta = '{eta}'
-              AND sesso = '_T'
-              AND paese IN ({regions_str})
-        """)
+        paesi = selected_regions + ["Lazio", "Lombardy"]
+        df_bench = load_mart("education", "mart_benchmark")
+        ocse = df_bench[
+            (df_bench["anno"] == anno)
+            & (df_bench["eta"] == eta)
+            & (df_bench["sesso"] == "_T")
+            & (df_bench["paese"].isin(paesi))
+        ][["paese", "valore"]].copy()
 
         ocse["gruppo"] = ocse["paese"].apply(lambda x: "Italia" if x in ["Lazio", "Lombardy"] else "OCSE")
 
