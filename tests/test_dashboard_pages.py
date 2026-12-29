@@ -69,11 +69,61 @@ def test_confronto_ha_il_selettore_misura():
 
 
 @pytest.mark.policy
-def test_confronto_mostra_aggregati_con_anno_vecchio():
-    """L'aggregato resta in tabella anche se il suo ultimo anno è più vecchio."""
-    at = _app(CONFRONTO)
-    indicatori = [s for s in at.selectbox if s.label == "Indicatore"]
-    indicatori[0].set_value("Entrate fiscali totali").run()
+def test_confronto_mostra_aggregati_con_anno_vecchio(monkeypatch):
+    """L'aggregato resta in tabella anche se il suo ultimo anno è più vecchio.
+
+    Fixture sintetica: dal 2026-12-29 i dati OECD non hanno più un aggregato
+    più vecchio dei paesi, ma la pagina deve continuare a gestire il caso.
+    """
+    import sys
+
+    import pandas as pd
+
+    sys.path.insert(0, str(DASH))
+    import sources
+    from streamlit.testing.v1 import AppTest
+
+    cols = [
+        "anno", "ref_area", "livello", "ref_area_paese", "territorio",
+        "indicatore", "indicatore_label", "dettaglio", "dettaglio_label",
+        "misura", "misura_label", "unita", "unita_label", "unit_mult",
+        "valore", "obs_status", "aggregato", "fonte_dataset",
+    ]
+    rows = []
+    for code, name in [("ITA", "Italy"), ("DEU", "Germany"), ("FRA", "France"), ("ESP", "Spain")]:
+        for anno, valore in [(2022, 42.0), (2021, 41.0)]:
+            rows.append({
+                "anno": anno, "ref_area": code, "livello": "country",
+                "ref_area_paese": None, "territorio": name,
+                "indicatore": "entrate_fiscali",
+                "indicatore_label": "Entrate fiscali totali",
+                "dettaglio": None, "dettaglio_label": None,
+                "misura": "TAX_REV", "misura_label": "Tax revenue",
+                "unita": "PT_B1GQ", "unita_label": "% PIL", "unit_mult": 0,
+                "valore": valore, "obs_status": "A", "aggregato": False,
+                "fonte_dataset": "oecd_tax_revenue",
+            })
+    rows.append({
+        "anno": 2021, "ref_area": "OECD_REP", "livello": "country",
+        "ref_area_paese": None, "territorio": "OECD average country",
+        "indicatore": "entrate_fiscali",
+        "indicatore_label": "Entrate fiscali totali",
+        "dettaglio": None, "dettaglio_label": None,
+        "misura": "TAX_REV", "misura_label": "Tax revenue",
+        "unita": "PT_B1GQ", "unita_label": "% PIL", "unit_mult": 0,
+        "valore": 35.0, "obs_status": "A", "aggregato": True,
+        "fonte_dataset": "oecd_tax_revenue",
+    })
+    fake = pd.DataFrame(rows, columns=cols)
+    monkeypatch.setattr(sources, "load_mart", lambda slug, table: fake)
+    monkeypatch.setattr(sources, "peer_codes", lambda group: ["ITA", "DEU", "FRA", "ESP"])
+
+    import streamlit as st
+
+    st.cache_data.clear()
+    at = AppTest.from_file(str(CONFRONTO), default_timeout=120)
+    at.run()
+    assert not at.exception
 
     df = at.dataframe[0].value
     territori = set(df["Territorio"])

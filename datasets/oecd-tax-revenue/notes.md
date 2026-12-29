@@ -2,12 +2,12 @@
 
 ## Fonte
 
-- OECD Data Explorer — API SDMX pubblica (`https://data-explorer.oecd.org/`), nessuna chiave richiesta. Fonte/raw: `sdmx_tax_rev` (sdmx). Entrate fiscali in % del PIL per paese (1965-2022, settore S13): composizione per categoria di entrata, settore e misura.
+- OECD Data Explorer — API SDMX pubblica (`https://data-explorer.oecd.org/`), nessuna chiave richiesta. Fonte/raw: `sdmx_tax_rev` (sdmx, flow v2.0). Entrate fiscali in % del PIL per paese (1955-2025, settore S13): composizione per categoria di entrata, settore e misura.
 
 ## Struttura
 
-- Clean: 1496211 righe, 15 colonne (`anno`, `ref_area`, `paese`, `misura`, `misura_label`, `settore`, `settore_label`, `revenue_category`, `revenue_category_label`, `revenue_specific`, `unita`, `unita_label`, `unit_mult`, `obs_status`, `valore`).
-- Mart: `mart_italia` (58 righe, 8 colonne), `mart_benchmark` (1048 righe, 5 colonne).
+- Clean: 1554945 righe, 15 colonne (`anno`, `ref_area`, `paese`, `misura`, `misura_label`, `settore`, `settore_label`, `revenue_category`, `revenue_category_label`, `revenue_specific`, `unita`, `unita_label`, `unit_mult`, `obs_status`, `valore`).
+- Mart: `mart_italia` (61 righe, 8 colonne), `mart_benchmark` (2128 righe, 5 colonne).
 
 ## Grano e chiave
 
@@ -21,5 +21,5 @@
 
 ## Cautele
 
-- Copertura 1965-2022 su 39 aree OCSE; valori in % del PIL (settore S13), non in miliardi di euro: non sommare tra categorie di entrata senza filtrare.
+- Copertura 1955-2025 su 41 aree OCSE; valori in % del PIL (settore S13), non in miliardi di euro: non sommare tra categorie di entrata senza filtrare. Il totale è `revenue_category='_T'` (v2.0; in v1.0 era `T_SPLIT`).
 - Il clean conserva settore (`settore`), categoria (`revenue_category`), voce specifica (`revenue_specific`) e stato di osservazione; `mart_italia` e `mart_benchmark` filtrano le viste di confronto.

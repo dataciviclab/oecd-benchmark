@@ -23,7 +23,7 @@ with tab1:
     try:
         df = load_mart("tax_revenue", "mart_italia")
 
-        # Entrate totali (S13 = General government, T_SPLIT = totale)
+        # Entrate totali (S13 = General government, _T = totale)
         total = df[["anno", "valore"]].sort_values("anno")
 
         chart = alt.Chart(total).mark_line(point=True).encode(

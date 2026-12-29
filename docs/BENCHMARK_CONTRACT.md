@@ -83,7 +83,7 @@ Chiave: `(anno, ref_area, indicatore, dettaglio, misura, unita)`.
 
 | `indicatore` | Fonte | Fetta |
 |---|---|---|
-| `entrate_fiscali` | `oecd_tax_revenue` | `settore=S13`, `misura=TAX_REV`, `unita=PT_B1GQ`, `revenue_category=T_SPLIT` |
+| `entrate_fiscali` | `oecd_tax_revenue` | `settore=S13`, `misura=TAX_REV`, `unita=PT_B1GQ`, `revenue_category=_T` |
 | `cuneo_fiscale` | `oecd_taxing_wages` | `tipo_famiglia=S_C0`, `reddito_principale=AW100` |
 | `disoccupazione` | `oecd_unemployment` | `sesso=_T`, `eta=Y_GE15`, `aggiustamento=Y`; mensile → media annua |
 | `spesa_sanitaria` | `oecd_health_expenditure` | `financing_scheme/provider/function_code/mode_provision=_T`, `price_base IN (V,_Z)` |

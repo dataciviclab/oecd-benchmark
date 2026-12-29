@@ -33,7 +33,7 @@ WITH geo AS (
     )
 ),
 
--- Entrate fiscali totali in % del PIL (settore S13, T_SPLIT).
+-- Entrate fiscali totali in % del PIL (settore S13, _T).
 entrate AS (
     SELECT
         anno,
@@ -55,7 +55,7 @@ entrate AS (
     WHERE settore = 'S13'
       AND misura = 'TAX_REV'
       AND unita = 'PT_B1GQ'
-      AND revenue_category = 'T_SPLIT'
+      AND revenue_category = '_T'
 ),
 
 -- Cuneo fiscale: lavoratore singolo, 100% del salario medio.
