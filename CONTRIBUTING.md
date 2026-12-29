@@ -7,7 +7,7 @@ Guida rapida per contribuire a questo repo.
 1. Creare directory in `datasets/<nome-dataset>/`
 2. Creare `dataset.yml` seguendo il pattern esistente
 3. Creare SQL in `sql/`: `clean.sql`, `mart_italia.sql`, `mart_benchmark.sql`
-4. Testare: `make run-<nome-dataset>`
+4. Testare: `make run/<nome-dataset>` (compat: `make run-<nome-dataset>`)
 5. Verificare contratti: `make test`
 
 ## Modifiche alla dashboard
